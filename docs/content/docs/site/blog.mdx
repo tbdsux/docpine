@@ -1,0 +1,58 @@
+---
+title: Blog and changelog
+description: Posts from a folder, and releases from Changesets or GitHub.
+---
+
+## Blog
+
+```ts title="docpine.config.ts"
+blog: "./blog",
+```
+
+Each file in the folder is a post at `/blog/<name>`, and `/blog` lists them, newest first. A post needs a date:
+
+```yaml
+---
+title: Version 2 is here
+description: What's new, and how to move.
+date: 2026-03-14
+author: Ada Lovelace
+tags: [Releases]
+---
+```
+
+`author` can be a list. Each post shows how long it takes to read, and `/blog` lists ten posts on a page.
+
+### Tags
+
+Each tag gets a page with its posts, such as `/blog/tags/releases`. `Releases` and `releases` are the same tag, and the newest post decides how it's written.
+
+### Feed
+
+If [`site`](../start/deploy.mdx#set-the-address-first) is set, the blog has an RSS feed at `/blog/rss.xml` with each post's title, date, authors, tags and description. Feed readers find it from the address of any page. To show it to everyone, link to it:
+
+```ts title="docpine.config.ts"
+links: [{ title: "RSS", href: "/blog/rss.xml" }],
+```
+
+## Changelog
+
+If you use [Changesets](https://github.com/changesets/changesets), point at the file it writes:
+
+```ts title="docpine.config.ts"
+changelog: "./CHANGELOG.md",
+```
+
+With several packages, list their files, and each version is shown below its package's name. Any Markdown file with a heading for each version works.
+
+Or read the releases of a GitHub repository each time the site is built:
+
+```ts title="docpine.config.ts"
+changelog: { github: "acme/sdk" },
+```
+
+`docpine dev` reads them once, when it starts. Set `GITHUB_TOKEN` in the build's environment for a private repository, or if you reach GitHub's rate limit.
+
+The header links to both once they're set.
+
+To let people follow new versions in a feed reader, add the [changelog feed plugin](/docs/plugins/changelog-feed).

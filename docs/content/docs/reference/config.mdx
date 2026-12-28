@@ -1,0 +1,47 @@
+---
+title: Config
+description: Every option of docpine.config.ts.
+---
+
+Only `title` is required. Paths start at the folder the config file is in.
+
+```ts title="docpine.config.ts"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  content: "./docs",
+  site: "https://longshore.example.com",
+  theme: "./theme.css",
+  components: { Callout: "./components/callout.tsx" },
+})
+```
+
+## Options
+
+<TypeTable file="../packages/docpine/src/config.ts" type="Config" />
+
+## A project
+
+<TypeTable file="../packages/docpine/src/config.ts" type="ProjectConfig" />
+
+## An API reference
+
+<TypeTable file="../packages/docpine/src/config.ts" type="ApiConfig" />
+
+## Remark and rehype plugins
+
+These change how Markdown is read. [Docpine's own plugins](/docs/plugins) go in `plugins` instead.
+
+Pages use the standard MDX compiler, so existing plugins work, including those that add syntax. Yours run before Docpine's own:
+
+```ts title="docpine.config.ts"
+import remarkEmoji from "remark-emoji"
+
+export default defineConfig({
+  title: "Longshore",
+  mdx: { remarkPlugins: [remarkEmoji] },
+})
+```
+
+[Math](../writing/math.mdx), [diagrams](../writing/math.mdx#diagrams) and [GitHub's alerts](../writing/components.mdx#callout) are built in and need no plugin.

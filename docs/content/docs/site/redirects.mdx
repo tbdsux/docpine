@@ -1,0 +1,66 @@
+---
+title: Links and redirects
+description: Header links, edit links, link previews and pages that moved.
+---
+
+## Redirects
+
+When a page moves, say where it went:
+
+```ts title="docpine.config.ts"
+redirects: {
+  "/install": "/guides/install",
+  "/chat": "https://chat.example.com",
+},
+```
+
+Docpine writes a small page at the old address that sends readers on. It works on any static host, and without JavaScript. Links in your pages to the old address go straight to the new one.
+
+If `site` is set, each build compares itself with the sitemap of the live site. When an address is there but not in the new build, you get a warning with the redirect to add.
+
+## Header links
+
+```ts title="docpine.config.ts"
+links: [
+  { title: "Guides", href: "/guides/install", section: "/guides" },
+  { title: "Status", href: "https://status.example.com" },
+],
+```
+
+Links to your own pages start with `/`, and `docpine check` finds broken ones. A link is marked as current on its own page and the pages below it. `section` names another path for that. When two links fit, such as `/docs` and `/docs/plugins`, only the closest one is marked.
+
+## Link previews
+
+Chat apps and social sites show a page's title and description when someone shares its link. To add a picture, put one in `public/`, ideally 1200 by 630 pixels, and name it in the config:
+
+```ts title="docpine.config.ts"
+site: "https://docs.example.com",
+image: "/share.png",
+```
+
+A page can have its own:
+
+```yaml
+---
+title: Version 2 is here
+image: /version-2.png
+---
+```
+
+Both also take a full address. A file in `public/` needs `site`, because link previews only load full addresses.
+
+To draw a picture for every page from its title and description, use the [`og-image` plugin](/docs/plugins/og-image).
+
+## Edit this page
+
+Set `repo`, and pages get an edit link and the header a link to the code:
+
+```ts title="docpine.config.ts"
+repo: "https://github.com/acme/sdk",
+```
+
+The link expects the config file at the top of the repository's `main` branch. If yours is somewhere else, write the whole address, with `{path}` for the file:
+
+```ts title="docpine.config.ts"
+editUrl: "https://github.com/acme/sdk/edit/main/docs/{path}",
+```

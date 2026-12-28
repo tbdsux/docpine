@@ -1,0 +1,52 @@
+name: Release
+
+# Runs for a tag such as v0.1.0. It checks the tag against the packages' version, runs the tests, then
+# publishes all of them to npm with trusted publishing, so no npm token is stored here.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      # Trusted publishing needs npm 11.5.1 or later, which the LTS release ships.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - name: Check the tag
+        run: |
+          version=$(node -p 'require("./packages/docpine/package.json").version')
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::$GITHUB_REF_NAME doesn't match version $version"; exit 1; }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      # A tag checkout isn't on a branch, which pnpm would stop at.
+      - run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks
+
+  # A job of its own, so nothing that ran install scripts holds a token that can write to the repository.
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The newest version's part of the changelog.
+          awk '/^## /{n++} n==1 && !/^## /' packages/docpine/CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md

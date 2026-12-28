@@ -1,0 +1,55 @@
+---
+title: Structured data
+description: Tell search engines what each page is, with @docpine/structured-data.
+---
+
+`@docpine/structured-data` adds a description of each page that search engines can read. They can use it to show the date of a post, or a page's place in your docs instead of its address.
+
+## Set it up
+
+```npm
+npm install @docpine/structured-data
+```
+
+```ts title="docpine.config.ts"
+import { structuredData } from "@docpine/structured-data"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  site: "https://longshore.example.com",
+  plugins: [structuredData()],
+})
+```
+
+It needs `site`, because search engines want full addresses. There are no options: everything comes from your pages.
+
+If you use [`og-image`](./og-image.mdx) too, list it first, so the descriptions include its pictures.
+
+## What it adds
+
+| Page                    | Described as                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| The home page           | [`WebSite`](https://schema.org/WebSite), with the site's name                    |
+| Docs and API pages      | [`TechArticle`](https://schema.org/TechArticle), with the date of the last change |
+| Blog posts              | [`BlogPosting`](https://schema.org/BlogPosting), with the date and the authors   |
+| Every page below another | [`BreadcrumbList`](https://schema.org/BreadcrumbList), the pages above it       |
+
+[Unlisted pages](/docs/writing/pages#drafts-and-unlisted-pages) get none, since search engines are told to leave them out.
+
+To check a page, paste its address into Google's [Rich Results Test](https://search.google.com/test/rich-results). Search engines decide for themselves what they show.
+
+## Describe something else
+
+A page can add its own, such as a product or a list of questions, in its frontmatter:
+
+```yaml
+head:
+  - jsonLd:
+      "@context": https://schema.org
+      "@type": SoftwareApplication
+      name: Longshore
+      applicationCategory: DeveloperApplication
+```
+
+This works without the plugin too.

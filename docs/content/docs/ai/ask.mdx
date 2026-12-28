@@ -1,0 +1,64 @@
+---
+title: Ask AI
+description: Answer questions from your docs, with your own API key.
+---
+
+Ask AI is off by default. To turn it on, you deploy a handler that holds your API key, and tell the site where it is. The key never reaches the browser.
+
+<Steps>
+  <Step title="Deploy the handler">
+
+Install `docpine` and `@anthropic-ai/sdk` in the project you deploy from:
+
+```npm
+npm install docpine @anthropic-ai/sdk
+```
+
+```ts title="api/ask.ts"
+import { createAskHandler } from "docpine/ask"
+
+const handler = createAskHandler({
+  site: "https://docs.example.com",
+  allowedOrigins: ["http://localhost:3000"],
+})
+
+export const POST = handler
+export const OPTIONS = handler
+```
+
+Put your [Claude API key](https://platform.claude.com/settings/keys) in the host's secret settings as `ANTHROPIC_API_KEY`.
+
+  </Step>
+  <Step title="Tell the site">
+
+```ts title="docpine.config.ts"
+ask: { endpoint: "https://api.example.com/ask" },
+```
+
+  </Step>
+</Steps>
+
+## How it answers
+
+The handler searches your docs, sends the five best pages to Claude with the question, and streams the answer back. Claude cites the pages it used, and the reader sees links to them below the answer. If the docs don't have the answer, it says so.
+
+## Options
+
+| Option           | What it does                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| `site`           | The deployed docs site to answer from. Its origin can always ask.                                 |
+| `allowedOrigins` | Other origins that can ask, such as your dev server.                                              |
+| `model`          | The Claude model. The default is `claude-opus-5-6`. `claude-haiku-5-5` costs much less.            |
+| `client`         | An Anthropic client you made yourself, for another platform or your own settings.                 |
+
+## Before you turn it on
+
+<Callout type="warning">
+
+Anyone who can open your docs can ask questions, and you pay for the answers. The origin check stops other websites, but not scripts. Add a rate limit in front of the handler, and set a spending limit on the API key.
+
+</Callout>
+
+- Questions are sent to Anthropic. The default model needs 30-day data retention, so if your organization has zero data retention, set `model` to `claude-opus-5-5`.
+- Questions go up to 1,000 characters, and the last five turns go along with a follow-up.
+- The question also goes to your [analytics](../site/feedback.mdx#analytics) as an `ask` event, if you have them.

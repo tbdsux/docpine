@@ -1,0 +1,26 @@
+---
+title: Let people pick their keys
+description: Record a shortcut, save it and offer a way to turn it off.
+---
+
+Your shortcut may be one that someone's screen reader, browser or language layout already uses. `useRecorder` turns their next press into a shortcut:
+
+<Preview name="recorder" />
+
+What it records is plain text, such as `mod+shift+e`. Save it with the person's other settings, and pass it to `useShortcut` and `<Keys>`.
+
+<Callout type="tip">
+
+`mod` is saved as `mod`, so a shortcut picked on a Mac also works on the person's Windows computer.
+
+</Callout>
+
+## Single letters need an off switch
+
+Someone who talks to their computer can set off a dozen single-letter shortcuts with one sentence. The accessibility guidelines ask for one of three things when a shortcut is only a letter, number or symbol ([WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html)):
+
+- a way to turn it off, with `enabled`
+- a way to change it, with `useRecorder`
+- it works only while its own part of the page has focus
+
+The keyboard on [this site's home page](/) takes the first way, with a checkbox.

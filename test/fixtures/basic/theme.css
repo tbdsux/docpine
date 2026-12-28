@@ -1,0 +1,6 @@
+:root {
+  --primary: oklch(0.45 0.15 250);
+}
+.dark {
+  --primary: oklch(0.8 0.1 250);
+}

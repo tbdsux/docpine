@@ -1,0 +1,29 @@
+---
+title: Images
+description: Images that fit each screen, and open larger.
+---
+
+Put images in `public/`, and write them in Markdown:
+
+```md
+![The upload dialog](/dialog.png)
+```
+
+For PNG, JPEG and WebP files, Docpine then does the rest:
+
+- **Smaller files.** The build makes WebP copies in several widths, and each browser picks the one that fits its screen.
+- **No jumps.** The page keeps the image's place while it loads.
+- **Loads when needed.** An image further down loads when a reader gets close to it.
+- **A larger view.** An image wider than 768 pixels opens at full size when a reader clicks it, unless it's part of a link. This works without JavaScript.
+
+SVG drawings and animations keep their own file, and images from other sites are left as they are.
+
+## Leave an image alone
+
+Write it as an element, and Docpine changes only its address:
+
+```mdx
+<img src="/logo.png" alt="Acme" width="120" />
+```
+
+In a page, `src` starts with `/` too, and Docpine adds the base path.

@@ -1,0 +1,74 @@
+---
+title: Live previews
+description: Show a component running, with its source and controls for its props.
+---
+
+A preview is a file in `previews/` with a component as its default export. The page shows it running, next to its source. Both come from the same file, so they can't disagree.
+
+```tsx file="./previews/counter.tsx" title="previews/counter.tsx"
+```
+
+```mdx
+<Preview name="counter" />
+```
+
+<Preview name="counter" />
+
+Previews run in the browser, so they don't need `"use client"`. An `async` component is the exception: it renders when the site is built.
+
+Without JavaScript, readers still see the rendered HTML and the source. The script for a preview loads only on pages that show it.
+
+## Let readers change props
+
+Export `controls` from the preview. Each one becomes an input, and the component gets their values as props:
+
+```tsx title="previews/greeting.tsx"
+export const controls = {
+  name: "Ada",
+  size: ["small", "large"],
+  excited: false,
+}
+
+export default function Greeting({ name, size, excited }) {
+  return <Hello name={name} size={size} excited={excited} />
+}
+```
+
+<Preview name="greeting" />
+
+| Value             | Input                              |
+| ----------------- | ---------------------------------- |
+| Text              | A text field                       |
+| A number          | A number field                     |
+| `true` or `false` | A checkbox                         |
+| A list            | A choice; the first is the default |
+
+Open the **Code** tab and change a value. The code follows, with the values written out the way a reader would type them. For that to work, write the values in `controls` in place, and use the props by name in the component.
+
+## Show another file's code
+
+When a preview only wraps something bigger, show the bigger file:
+
+```mdx
+<Preview name="login-demo" source="./src/blocks/login.tsx" />
+```
+
+## Previews in other folders
+
+In a monorepo, previews can stay next to the components they show:
+
+```ts title="docpine.config.ts"
+previews: ["./previews", "../packages/ui/examples"],
+```
+
+Paths such as `@/components/button` follow the `tsconfig.json` closest to each file. Tailwind needs to know about the folder too, so add it to your [theme](../site/theme.mdx):
+
+```css title="theme.css"
+@source "../packages/ui";
+```
+
+If previews import something only a framework provides, such as `next/image`, name a file to use in its place:
+
+```ts title="docpine.config.ts"
+alias: { "next/image": "./shims/next-image.tsx" },
+```

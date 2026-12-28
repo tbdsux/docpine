@@ -1,0 +1,51 @@
+---
+title: Install
+description: Add the client to your project.
+---
+
+<Steps>
+  <Step title="Add the package">
+
+```npm
+npm install longshore
+```
+
+  </Step>
+  <Step title="Upload a file">
+
+<CodeTabs sync="language">
+
+```ts
+import { upload } from "longshore"
+```
+
+```py
+from longshore import upload
+```
+
+</CodeTabs>
+
+  </Step>
+</Steps>
+
+## Another language group
+
+<CodeTabs sync="language">
+
+```ts title="TypeScript"
+await upload(file)
+```
+
+```py
+upload(file)
+```
+
+```go
+longshore.Upload(file)
+```
+
+</CodeTabs>
+
+## Options
+
+<TypeTable file="./src/index.ts" type="UploadOptions" />

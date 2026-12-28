@@ -1,0 +1,47 @@
+---
+title: Robots
+description: Write robots.txt, which tells crawlers what they may read, with @docpine/robots.
+---
+
+`robots.txt` is the first file a crawler asks for. `@docpine/robots` writes one that lets everyone in and names your sitemap.
+
+## Set it up
+
+```npm
+npm install @docpine/robots
+```
+
+```ts title="docpine.config.ts"
+import { robots } from "@docpine/robots"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  site: "https://longshore.example.com",
+  plugins: [robots()],
+})
+```
+
+Crawlers only read this file at the top of a domain. If your site is below a path, such as `https://example.com/docs`, the plugin stops the build and says where the rules belong.
+
+## Options
+
+<TypeTable file="../packages/robots/src/index.ts" type="RobotsOptions" />
+
+### Keep crawlers out of a part
+
+```ts title="docpine.config.ts"
+plugins: [robots({ disallow: ["/internal"] })],
+```
+
+To hide a single page from search engines, set [`unlisted`](/docs/writing/pages#drafts-and-unlisted-pages) on it instead. A page in `disallow` can still show up in search when another site links to it.
+
+### Keep your docs out of AI training
+
+```ts title="docpine.config.ts"
+plugins: [robots({ aiTraining: false })],
+```
+
+This turns away the crawlers that collect text to train models: OpenAI's `GPTBot`, Anthropic's `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, Meta's `meta-externalagent` and Common Crawl's `CCBot`. ChatGPT and Claude can still look something up in your docs for their users, because they do that under other names. Google Search isn't affected either.
+
+`robots.txt` is a request, not a lock. A crawler can ignore it.

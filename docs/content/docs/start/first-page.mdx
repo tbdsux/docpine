@@ -1,0 +1,41 @@
+---
+title: Write your first page
+description: Add a page, link to it and check it.
+---
+
+<Steps>
+  <Step title="Add a file">
+
+Create `docs/guides/upload.mdx`:
+
+````mdx
+---
+title: Upload a file
+description: Send a file and wait for it.
+---
+
+Call `upload` with a file:
+
+```ts
+const { url } = await upload(file)
+```
+
+Next, read about [writing pages](./writing.mdx).
+````
+
+  </Step>
+  <Step title="Find it in the sidebar">
+
+The page is at `/guides/upload`, and it's in the sidebar already. The dev server doesn't need a restart.
+
+  </Step>
+  <Step title="Check it">
+
+```npm
+npm run check
+```
+
+Docpine names the file and line of every broken link, bad frontmatter field and type error it finds. A build runs the same checks, and stops when one fails.
+
+  </Step>
+</Steps>

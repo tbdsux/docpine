@@ -1,0 +1,61 @@
+---
+title: Replace a component
+description: Swap one part of the layout, or copy its source and own it.
+---
+
+There are three ways to change how the site looks. Use the first one that's enough:
+
+1. **Theme.** Change [design tokens](./theme.mdx) in a CSS file.
+2. **Override.** Replace one component with your own.
+3. **Eject.** Copy a component's source into your project and edit it.
+
+## Override
+
+Name the component and your file:
+
+```ts title="docpine.config.ts"
+components: { Logo: "./components/logo.tsx" },
+```
+
+```tsx title="components/logo.tsx"
+export function Logo() {
+  return <img src="/logo.svg" alt="Acme" className="h-5" />
+}
+```
+
+Your component gets the same props as the one it replaces. You can wrap the original too, since `@docpine/ui` has every component under its file name:
+
+```tsx title="components/sidebar.tsx"
+import { Sidebar as DocsSidebar } from "@docpine/ui/sidebar"
+
+export function Sidebar(props: React.ComponentProps<typeof DocsSidebar>) {
+  return (
+    <>
+      <VersionNote />
+      <DocsSidebar {...props} />
+    </>
+  )
+}
+```
+
+## Eject
+
+```bash
+npx docpine eject sidebar
+```
+
+This copies the source to `components/sidebar.tsx` and adds it to the config. It's yours from then on, so updates to Docpine won't change it. If your editor can't find the types of `@docpine/ui`, install that package too.
+
+## What you can replace
+
+| Part     | Components                                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Layout   | `Head`, `Banner`, `Header`, `Logo`, `ProjectSwitcher`, `Sidebar`, `Breadcrumbs`, `PageHeader`, `OnThisPage`, `PageFooter`, `Footer`, `NotFound` |
+| Tools    | `Search`, `ThemeToggle`, `CopyPage`, `Feedback`, `AskAi`                                                                      |
+| Writing  | `Callout`, `Steps`, `Step`, `Cards`, `Card`, `Accordion`, `FileTree`, `CodeBlock`, `CodeTabs`, `TabPanel`, `Diagram`, `MarkdownImage` |
+| Library  | `Preview`, `PreviewDemo`, `PreviewSlot`, `Playground`, `TypeTable`                                                            |
+| Blog     | `BlogIndex`                                                                                                                 |
+
+`Head` and `Footer` are empty until you replace them. Use `Head` for extra tags in every page's `<head>`, and `Footer` for what goes below every page.
+
+Hide something without JavaScript by giving it the class `needs-js`.

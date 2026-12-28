@@ -1,0 +1,15 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/mdx" },
+    { "path": "packages/ui" },
+    { "path": "packages/docpine" },
+    { "path": "packages/changelog-feed" },
+    { "path": "packages/icons" },
+    { "path": "packages/og-image" },
+    { "path": "packages/robots" },
+    { "path": "packages/structured-data" },
+    { "path": "packages/create-docpine" }
+  ]
+}

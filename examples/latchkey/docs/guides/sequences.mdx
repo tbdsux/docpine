@@ -1,0 +1,27 @@
+---
+title: Sequences
+description: Shortcuts of several keys, pressed one after another.
+badge: New in 2.0
+---
+
+Good letters run out fast. With a sequence, one letter can open a family of shortcuts: G for "go to", then a letter for the place.
+
+Put a space between the presses:
+
+<Preview name="sequence" />
+
+Each press can have its own modifiers, as in `mod+k mod+c`.
+
+## How long it waits
+
+The next key has a second to arrive. After that, or after a key that doesn't belong, the sequence starts over. Give people longer with `timeout`:
+
+```tsx
+useShortcut("g i", openInbox, { timeout: 3000 })
+```
+
+<Callout type="note">
+
+A shortcut on just `g` runs as soon as someone presses G, also on the way to `g i`. Don't use a key both on its own and as the start of a sequence.
+
+</Callout>

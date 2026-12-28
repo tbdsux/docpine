@@ -1,0 +1,29 @@
+---
+title: Show the keys
+description: Tell people what to press, in the names their keyboard uses.
+---
+
+A shortcut nobody knows about doesn't help. `<Keys>` takes the same text as the hook, so what you show can't drift from what you bind.
+
+<Preview name="show-keys" />
+
+## The reader's platform
+
+Leave `platform` out, and people see their own keys. The server can't know which those are, so a page starts with the names for Windows and Linux, and a Mac changes them once it has loaded.
+
+## Style it
+
+The component has no styles. It's a `<span class="latchkey-keys">` with a `<kbd>` for each key:
+
+```css
+.latchkey-keys kbd {
+  padding: 0.15em 0.5em;
+  border: 1px solid;
+  border-bottom-width: 3px;
+  border-radius: 0.35em;
+}
+```
+
+## Screen readers
+
+They get the words instead of the symbols: "Command K" for ⌘K, and "G, then D" for a sequence. For a tooltip or a list of shortcuts, get the same words from [`describeShortcut`](/api/describeShortcut).

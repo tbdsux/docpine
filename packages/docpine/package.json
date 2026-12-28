@@ -1,0 +1,72 @@
+{
+  "name": "docpine",
+  "version": "0.1.0",
+  "description": "A docs framework for libraries and SDKs, readable without JavaScript.",
+  "keywords": [
+    "docs",
+    "documentation",
+    "mdx",
+    "react",
+    "static-site",
+    "library",
+    "sdk"
+  ],
+  "homepage": "https://docpine.tbdh.dev",
+  "bugs": "https://github.com/tbdsux/docpine/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbdsux/docpine.git",
+    "directory": "packages/docpine"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "bin": {
+    "docpine": "./bin/docpine.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./mcp": "./dist/server/mcp.js",
+    "./ask": "./dist/server/ask.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@docpine/core": "workspace:*",
+    "@docpine/mdx": "workspace:*",
+    "@docpine/ui": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "github-slugger": "^2.0.0",
+    "react-server-dom-webpack": "~19.3.1",
+    "vite": "^8.4.6",
+    "vitefu": "^1.1.4",
+    "waku": "1.0.0-rc.8",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

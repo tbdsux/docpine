@@ -1,0 +1,33 @@
+{
+  "name": "@docpine/structured-data",
+  "version": "0.1.0",
+  "description": "A Docpine plugin that describes each page to search engines.",
+  "homepage": "https://docpine.tbdh.dev",
+  "bugs": "https://github.com/tbdsux/docpine/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbdsux/docpine.git",
+    "directory": "packages/structured-data"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "docpine": "workspace:^"
+  },
+  "devDependencies": {
+    "docpine": "workspace:*"
+  }
+}

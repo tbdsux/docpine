@@ -1,0 +1,37 @@
+---
+title: Use a plugin
+description: Add to your site with a package and one line of config.
+---
+
+A plugin changes pages and adds files to the site. Install its package, and list it in the config:
+
+```ts title="docpine.config.ts"
+import { ogImage } from "@docpine/og-image"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  site: "https://longshore.example.com",
+  plugins: [ogImage({ renderer: "takumi" })],
+})
+```
+
+They run in the order you list them, in `docpine dev` as well as in a build.
+
+## Plugins
+
+| Plugin                                             | Package                    | What it does                                                             |
+| -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| [Changelog feed](./(plugins)/changelog-feed.mdx)   | `@docpine/changelog-feed`  | Lets people follow new versions in a feed reader                         |
+| [Icons](./(plugins)/icons.mdx)                     | `@docpine/icons`           | Makes every icon a site needs from one picture                           |
+| [Link preview images](./(plugins)/og-image.mdx)    | `@docpine/og-image`        | Draws the picture that chat apps and social sites show for a shared link |
+| [Robots](./(plugins)/robots.mdx)                   | `@docpine/robots`          | Tells crawlers what they may read, AI training included                  |
+| [Structured data](./(plugins)/structured-data.mdx) | `@docpine/structured-data` | Tells search engines what each page is                                   |
+
+We release them together with Docpine, under the same version number, so update them at the same time.
+
+## Your own
+
+A plugin can be a few lines in your config. [Write a plugin](./(custom)/write.mdx) shows how, and the [Plugin API](./(custom)/api.mdx) has every detail.
+
+Plugins that change how Markdown is read are something else. Those are [remark and rehype plugins](/docs/reference/config#remark-and-rehype-plugins), and go in `mdx`.

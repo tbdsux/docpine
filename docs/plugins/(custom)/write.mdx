@@ -1,0 +1,181 @@
+---
+title: Write a plugin
+description: Change pages and add files with a few lines of TypeScript.
+---
+
+A plugin is an object with a `name` and a `setup` function. It can live in your config. This one adds a `humans.txt`, which says who made the site:
+
+```ts title="docpine.config.ts"
+import { defineConfig, type Plugin } from "docpine"
+
+const humans: Plugin = {
+  name: "humans",
+  setup({ site }) {
+    const text = `${site.title} is made by Ada and Grace.`
+
+    return { files: { "/humans.txt": () => text } }
+  },
+}
+
+export default defineConfig({
+  title: "Longshore",
+  plugins: [humans],
+})
+```
+
+Run `docpine dev`, and open `/humans.txt`.
+
+## Change pages
+
+`setup` also gets a list of all pages. Change one in place, as if its file said so. This plugin keeps search engines away from the API reference:
+
+```ts
+const noindex = { meta: { name: "robots", content: "noindex" } }
+
+const hideApi: Plugin = {
+  name: "hide-api",
+  setup({ pages }) {
+    for (const page of pages)
+      if (page.kind === "api") page.frontmatter.head = [noindex]
+  },
+}
+```
+
+On pages that people write, set only what they left out. `??=` does that. The [Plugin API](./api.mdx#what-you-can-change) lists the fields you can change.
+
+## Show something new
+
+A field you make up reaches the components that get the page. Here a plugin sets who looks after each part of the docs:
+
+```ts
+const owners: Record<string, string> = {
+  guides: "Grace",
+  api: "Ada",
+}
+
+const pageOwners: Plugin = {
+  name: "page-owners",
+  setup({ pages }) {
+    for (const page of pages)
+      page.frontmatter.owner ??= owners[page.url.split("/")[1]!]
+  },
+}
+```
+
+And [your own `PageHeader`](/docs/site/components#override) shows it below the usual one:
+
+```tsx title="components/page-header.tsx"
+import { PageHeader as Original } from "@docpine/ui/page-header"
+import type { ComponentProps } from "react"
+
+export function PageHeader(props: ComponentProps<typeof Original>) {
+  const { owner } = props.page.frontmatter
+
+  return (
+    <>
+      <Original {...props} />
+      {typeof owner === "string" && <p>Questions? Ask {owner}.</p>}
+    </>
+  )
+}
+```
+
+A page can still name someone else with `owner` in its frontmatter. If your editor can't find `@docpine/ui`, install that package too.
+
+## Add files
+
+Return `files`, with a function for each address. The function runs only when the file is needed, so put slow work inside it. This one lists every page as JSON:
+
+```ts
+const pageList: Plugin = {
+  name: "page-list",
+  setup({ pages }) {
+    const list = () =>
+      pages.map(({ url, title }) => ({ url, title }))
+
+    return {
+      files: { "/pages.json": () => JSON.stringify(list()) },
+    }
+  },
+}
+```
+
+A function can return bytes too, for an image or a PDF. It gets `markdown`, which returns the text of a page: `({ markdown }) => markdown(pages[0])`. See [the rules for addresses](./api.mdx#files).
+
+## Do slow work once
+
+In `docpine dev`, `setup` runs after every change to a page. Keep what you load outside it, so saving stays fast:
+
+```ts
+let stars: Promise<number> | undefined
+
+const showStars: Plugin = {
+  name: "stars",
+  async setup({ pages }) {
+    // Your own function, which asks GitHub.
+    stars ??= loadStars("acme/sdk")
+    const count = await stars
+
+    for (const page of pages) page.frontmatter.stars = count
+  },
+}
+```
+
+## Say what's wrong
+
+Throw an error when something is missing, and say how to fix it:
+
+```ts
+if (!site.origin) throw new Error("set `site` first")
+```
+
+It shows with the plugin's name. A build stops there, and `docpine dev` goes on with a warning:
+
+```text
+docpine.config.ts - the plugin "humans" failed: set `site` first
+```
+
+## Share it
+
+To use a plugin in several projects, export a function that takes options and returns the plugin:
+
+```ts title="src/index.ts"
+import type { Plugin } from "docpine"
+
+export type HumansOptions = {
+  /** Who made the site. */
+  names: string[]
+}
+
+export function humans({ names }: HumansOptions): Plugin {
+  const text = names.join("\n")
+
+  return {
+    name: "humans",
+    setup: () => ({ files: { "/humans.txt": () => text } }),
+  }
+}
+```
+
+Compile it to JavaScript before you publish, because Node doesn't run TypeScript from `node_modules`. Docpine is a peer dependency, so a project never gets two copies:
+
+```json title="package.json"
+{
+  "name": "docpine-humans",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "files": ["dist"],
+  "peerDependencies": { "docpine": "^0.1.0" }
+}
+```
+
+People then use it like any other plugin:
+
+```ts title="docpine.config.ts"
+import { humans } from "docpine-humans"
+
+plugins: [humans({ names: ["Ada", "Grace"] })],
+```
+
+`setup` is a plain function, so a test can call it with a `site`, `pages` and `root` you make up. The [source of our plugins](https://github.com/tbdsux/docpine/tree/main/packages) has full examples, tests included. `robots` is the shortest.

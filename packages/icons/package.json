@@ -1,0 +1,36 @@
+{
+  "name": "@docpine/icons",
+  "version": "0.1.0",
+  "description": "A Docpine plugin that makes every icon a site needs from one picture.",
+  "homepage": "https://docpine.tbdh.dev",
+  "bugs": "https://github.com/tbdsux/docpine/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbdsux/docpine.git",
+    "directory": "packages/icons"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "peerDependencies": {
+    "docpine": "workspace:^"
+  },
+  "devDependencies": {
+    "docpine": "workspace:*"
+  }
+}

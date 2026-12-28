@@ -1,0 +1,32 @@
+---
+title: Writing shortcuts
+description: The names of keys and modifiers.
+---
+
+Join keys with `+`. Put a space between the presses of a sequence. Capitals don't matter.
+
+| Shortcut      | What to press                                                     |
+| ------------- | ----------------------------------------------------------------- |
+| `k`           | K, with nothing else held                                         |
+| `mod+k`       | Command K on a Mac, Control K elsewhere                           |
+| `mod+shift+k` | The same, with Shift                                              |
+| `g d`         | G, then D                                                         |
+| `?`           | A question mark, with or without Shift, as the keyboard needs     |
+
+## Modifiers
+
+| Name    | On a Mac          | Elsewhere                       |
+| ------- | ----------------- | ------------------------------- |
+| `mod`   | Command           | Control                         |
+| `ctrl`  | Control           | Control                         |
+| `alt`   | Option            | Alt                             |
+| `shift` | Shift             | Shift                           |
+| `meta`  | Command           | The Windows key                 |
+
+A shortcut runs only with exactly its own modifiers, so `k` stays quiet when someone presses `mod+k`.
+
+## Keys with a name
+
+`up`, `down`, `left`, `right`, `esc`, `space`, `plus`, `enter`, `tab`, `backspace`, `delete`, `home`, `end`, `pageup`, `pagedown` and `f1` to `f12`. Any other name the browser uses for a [key](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) works too, in lowercase.
+
+A name that isn't a modifier, as in `cmd+k`, throws an error that says so.

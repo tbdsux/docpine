@@ -1,0 +1,72 @@
+---
+title: Markdown
+outline: 4
+---
+
+import Shared from "./_shared.mdx"
+
+## Math
+
+Inline $\frac{a+b}{2x}$ and a block:
+
+$$
+\sum_{i=0}^{n} x_i = \frac{n(n+1)}{2}
+$$
+
+A price of \$5 stays a price.
+
+## Alerts
+
+> [!WARNING]
+> Mind the **ink**.
+
+> [!IMPORTANT]
+>
+> - Dry it first.
+
+> [!NOTE] This one is a quote.
+
+## Tabs
+
+<Tabs sync="framework">
+  <Tab title="React">
+
+Wrap the page in a `Quill`.
+
+```tsx
+<Quill />
+```
+
+### In a tab
+
+Then write.
+
+  </Tab>
+  <Tab title="Vue">
+
+Use the plugin.
+
+  </Tab>
+</Tabs>
+
+## Diagram
+
+```mermaid title="How ink gets there"
+flowchart LR
+  A[Bottle] --> B{Full?}
+  B -->|yes| C[Page]
+```
+
+<Shared />
+
+### Part
+
+#### Deep
+
+## Images
+
+![A wide drawing](/wide.png)
+
+![A small, plain one](/small%20one.png)
+
+[![A linked one](/wide.png)](/code)

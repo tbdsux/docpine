@@ -1,0 +1,42 @@
+{
+  "name": "docpine-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json && tsc -p examples/latchkey",
+    "test": "tsc -b && vitest run",
+    "test:browser": "tsc -b && playwright test",
+    "test:install": "pnpm run pack && node scripts/check-install.mjs",
+    "pack": "tsc -b && node scripts/pack.mjs",
+    "release": "tsc -b && pnpm -r publish",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:docs": "tsc -b && pnpm --filter @docpine/docs dev",
+    "dev:example": "tsc -b && pnpm --filter @latchkey/react dev"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "^3.2.0",
+    "@playwright/test": "^1.66.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@typescript-eslint/parser": "^8.77.0",
+    "docpine": "workspace:*",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
+  }
+}

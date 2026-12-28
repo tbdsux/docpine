@@ -1,0 +1,71 @@
+---
+title: Math and diagrams
+description: Formulas in LaTeX and diagrams in Mermaid, drawn when the site is built.
+---
+
+Both are part of the page's HTML, so they work without JavaScript and add none.
+
+## Math
+
+Turn it on in the config:
+
+```ts title="docpine.config.ts"
+math: true,
+```
+
+Then write LaTeX between dollar signs, or on lines of its own between two of them:
+
+```mdx
+The average is $\frac{a+b}{2}$.
+
+$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+$$
+```
+
+The average is $\frac{a+b}{2}$.
+
+$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+$$
+
+Once it's on, write a price as `\$5`, or the text up to the next dollar sign becomes a formula. The changelog and the API reference never have math, so dollar signs are safe there.
+
+[KaTeX](https://katex.org/docs/supported.html) lists what you can write. It becomes MathML, which browsers show with a math font of the reader's system. A formula with a mistake stops the build, with its file and line.
+
+## Diagrams
+
+A block marked `mermaid` becomes a drawing, in [Mermaid's](https://mermaid.js.org) syntax. There's nothing to turn on:
+
+````mdx
+```mermaid title="How an upload continues"
+flowchart LR
+  A[Send a part] --> B{Arrived?}
+  B -->|yes| C[Next part]
+  B -->|no| A
+```
+````
+
+```mermaid title="How an upload continues"
+flowchart LR
+  A[Send a part] --> B{Arrived?}
+  B -->|yes| C[Next part]
+  B -->|no| A
+```
+
+`title` goes below the diagram. For screen readers, name it with an [`accTitle` line](https://mermaid.js.org/config/accessibility.html) inside the diagram.
+
+[Pele](https://pele.run) draws them. It reads every kind of diagram in Mermaid 12.1, with a layout and look of its own, so a diagram can look different than on GitHub.
+
+The colors come from your [theme](../site/theme.mdx), in light and dark, in place of Mermaid's themes. Colors that a diagram sets itself, with `style` or `classDef`, stay as they are. To change others, set [Pele's variables](https://pele.run/theming) on `.diagram` in your theme:
+
+```css title="theme.css"
+.diagram {
+  --pele-surface: var(--card);
+  --pele-line: var(--foreground);
+}
+```
+
+A diagram with a mistake stops the build, with its file and line.
+
+The [Markdown copy](../ai/markdown.mdx) of a page keeps formulas and diagrams as you wrote them, which AI tools can read.

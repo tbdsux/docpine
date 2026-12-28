@@ -1,0 +1,58 @@
+---
+title: Create a project
+description: From nothing to a running docs site.
+---
+
+You need Node 22.15 or newer.
+
+<Steps>
+  <Step title="Create it">
+
+```npm
+npm create docpine@latest my-docs
+```
+
+  </Step>
+  <Step title="Install and start it">
+
+```npm
+cd my-docs
+npm install
+npm run dev
+```
+
+  </Step>
+  <Step title="Open the address it prints">
+
+Usually that's `http://localhost:3000`. Change `docs/index.mdx`, and the page updates as you save.
+
+  </Step>
+</Steps>
+
+## What's in the folder
+
+<FileTree>
+- docpine.config.ts
+- docs/
+  - index.mdx
+  - guides/
+    - _meta.ts
+    - previews.mdx
+    - writing.mdx
+- previews/
+  - counter.tsx
+- package.json
+- tsconfig.json
+</FileTree>
+
+`docs/` holds the pages, and `previews/` the live examples. Files in a `public/` folder, such as images, are copied as they are. If it has a `favicon.svg`, `favicon.ico`, `favicon.png` or `icon.svg`, that becomes the site's icon. The [icons plugin](/docs/plugins/icons) makes the other sizes from it.
+
+## Add docs to a project you have
+
+Put the docs in their own folder, such as `docs/` at the top of your repository, and run the same command there. If the repository is a workspace, add the folder to it, and code samples can import your library by name.
+
+<Callout type="note">
+
+Docpine writes the site to `dist/`. It never empties a `dist/` folder it didn't write, so it can't delete a library's build.
+
+</Callout>

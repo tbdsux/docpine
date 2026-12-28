@@ -1,0 +1,42 @@
+---
+title: Icons
+description: Make every icon a site needs from one picture, with @docpine/icons.
+---
+
+A site needs more than one icon: phones, older browsers and installed sites each want their own size and shape. `@docpine/icons` makes them from the icon you have.
+
+## Set it up
+
+```npm
+npm install @docpine/icons
+```
+
+```ts title="docpine.config.ts"
+import { icons } from "@docpine/icons"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  plugins: [icons({ background: "#0b3d2e" })],
+})
+```
+
+It starts from `favicon.svg`, `icon.svg` or `favicon.png` in `public/`. An SVG stays sharp at every size. A PNG should be at least 512 pixels wide.
+
+## What it makes
+
+| File                    | For                                                                |
+| ----------------------- | ------------------------------------------------------------------ |
+| `/favicon.ico`          | Browsers that can't show an SVG icon                               |
+| `/apple-touch-icon.png` | The home screen of iPhones and iPads                               |
+| `/icon-192.png`, `/icon-512.png` | Android, and sites installed as an app                    |
+| `/icon-maskable.png`    | Android phones that cut icons to a circle or another shape         |
+| `/manifest.json`        | Tells Android the site's name and where its icons are              |
+
+Every page links to them. To use your own version of one, put it in `public/` under the same name.
+
+## Options
+
+<TypeTable file="../packages/icons/src/index.ts" type="IconsOptions" />
+
+`background` fills what's around your icon in `apple-touch-icon.png` and `icon-maskable.png`. The other files stay see-through.

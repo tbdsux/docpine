@@ -1,0 +1,175 @@
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+@import "@fontsource-variable/national-park";
+
+:root {
+  --docs-font-sans: "Atkinson Hyperlegible Next Variable", sans-serif;
+  --docs-font-mono: "Atkinson Hyperlegible Mono Variable", monospace;
+  /* Cut with one round tool, like the letters on old keycaps. */
+  --font-legend: "National Park Variable", sans-serif;
+  --radius: 0.5rem;
+
+  --background: #f9fafd;
+  --foreground: #18203a;
+  --card: #ffffff;
+  --card-foreground: #18203a;
+  --popover: #ffffff;
+  --popover-foreground: #18203a;
+  --primary: #2b3761;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f8;
+  --secondary-foreground: #18203a;
+  --muted: #eef1f8;
+  --muted-foreground: #566079;
+  --accent: #eef1f8;
+  --accent-foreground: #18203a;
+  --border: #d3daea;
+  --input: #d3daea;
+  --ring: #5468b0;
+  /* A little darker than Docpine's, for badges on this tinted background. */
+  --warning: light-dark(#9c4706, oklch(0.8 0.14 75));
+}
+
+.dark {
+  --background: #0f1530;
+  --foreground: #e8ecf8;
+  --card: #172041;
+  --card-foreground: #e8ecf8;
+  --popover: #172041;
+  --popover-foreground: #e8ecf8;
+  --primary: #ffc53d;
+  --primary-foreground: #2a1d00;
+  --secondary: #1b2549;
+  --secondary-foreground: #e8ecf8;
+  --muted: #1b2549;
+  --muted-foreground: #a3aecb;
+  --accent: #1b2549;
+  --accent-foreground: #e8ecf8;
+  --border: #2d3966;
+  --input: #2d3966;
+  --ring: #8fa2e6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-legend);
+}
+
+/* The library's <Keys>, which leaves its looks to the site. */
+.latchkey-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  white-space: pre;
+
+  & kbd {
+    min-width: 1.9em;
+    padding: 0.15em 0.5em;
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: 0.35em;
+    background: var(--card);
+    color: var(--card-foreground);
+    font-family: var(--font-legend);
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+/* The keyboard on the home page. Its sizes follow its width, so it scales in one piece. */
+.keyboard {
+  --case: #2b3761;
+  --cap: #e8edf7;
+  --cap-ink: #1c2647;
+  --mod: #9fb0d6;
+  --lit: #ffc53d;
+  --lit-ink: #2a1d00;
+  container-type: inline-size;
+
+  &[data-caps="Orchard"] {
+    --case: #1f4a3d;
+    --cap: #f1f5e6;
+    --cap-ink: #1b3a2f;
+    --mod: #a9cdb0;
+    --lit: #ff8fa3;
+    --lit-ink: #4a0c1c;
+  }
+  &[data-caps="Night shift"] {
+    --case: #080c1c;
+    --cap: #4a5380;
+    --cap-ink: #f1f4ff;
+    --mod: #2f3760;
+    --lit: #6fe0d2;
+    --lit-ink: #05332d;
+  }
+}
+.keyboard-case {
+  display: grid;
+  /* Four columns for each unit, the width of a letter key. */
+  grid-template-columns: repeat(60, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  aspect-ratio: 60 / 20.4;
+  padding: 1.1cqw;
+  border-radius: 1.6cqw;
+  background: var(--case);
+  transition: background-color 200ms;
+}
+.keycap {
+  --top: var(--cap);
+  --legend: var(--cap-ink);
+  --shade: var(--case);
+  /* The sides of the cap, around a top that sits a little high. */
+  margin: 0.2cqw;
+  padding: 0.35cqw 0.75cqw 1.15cqw;
+  border-radius: 0.8cqw;
+  background: color-mix(in oklab, var(--top), var(--shade) 30%);
+  transition:
+    translate 60ms,
+    background-color 200ms;
+
+  & > span {
+    display: block;
+    height: 100%;
+    padding: 0.35cqw 0.7cqw;
+    overflow: hidden;
+    border-radius: 0.55cqw;
+    background: var(--top);
+    color: var(--legend);
+    font: 600 1.9cqw / 1.2 var(--font-legend);
+    transition: background-color 200ms;
+  }
+  &[data-kind="mod"] {
+    --top: var(--mod);
+
+    & > span {
+      font-size: 1.25cqw;
+    }
+  }
+  &[data-lit] {
+    --top: var(--lit);
+    --legend: var(--lit-ink);
+    --shade: var(--lit-ink);
+  }
+  &[data-down] {
+    translate: 0 0.45cqw;
+    background: color-mix(in oklab, var(--top), var(--shade) 55%);
+
+    & > span {
+      background: color-mix(in oklab, var(--top), var(--shade) 14%);
+    }
+  }
+}
+/* Too small to read there, and the letters say enough. */
+@container (width < 36rem) {
+  .keycap[data-kind="mod"] > span {
+    color: transparent;
+  }
+  .keycap:not([data-kind="mod"]) > span {
+    padding: 0;
+    font-size: 2.6cqw;
+    text-align: center;
+  }
+}

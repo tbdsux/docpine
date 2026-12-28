@@ -1,0 +1,40 @@
+---
+title: Changelog feed
+description: Let people follow new versions in a feed reader, with @docpine/changelog-feed.
+---
+
+`@docpine/changelog-feed` makes an RSS feed from your [changelog](/docs/site/blog#changelog). Each version is an item with its notes, and a link to its place on the changelog page.
+
+## Set it up
+
+```npm
+npm install @docpine/changelog-feed
+```
+
+```ts title="docpine.config.ts"
+import { changelogFeed } from "@docpine/changelog-feed"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "Longshore",
+  site: "https://longshore.example.com",
+  changelog: "./CHANGELOG.md",
+  plugins: [changelogFeed()],
+})
+```
+
+It needs both `site` and `changelog`. The feed is at `/changelog/rss.xml`, and feed readers find it from the address of any page. To show it to everyone, link to it:
+
+```ts title="docpine.config.ts"
+links: [{ title: "Releases feed", href: "/changelog/rss.xml" }],
+```
+
+[Ours](/changelog/rss.xml) is made this way.
+
+## What's in it
+
+- **With one changelog,** versions are named after your site, such as "Longshore 2.1.0".
+- **With several,** they're named after their package, such as "@acme/cli 1.0.0".
+- **Dates** come from GitHub releases. Changesets doesn't write any, so feed readers show when they first saw the version.
+
+The blog has [a feed of its own](/docs/site/blog), and needs no plugin for it.

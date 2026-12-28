@@ -1,0 +1,138 @@
+---
+title: Deploy
+description: Build the site and put it on any static host.
+---
+
+`docpine build` writes plain files to `dist/`. Any host that serves files can serve them.
+
+## Set the address first
+
+Put the site's full address in the config. The sitemap, `llms.txt`, the blog's feed and the links in page metadata need it.
+
+```ts title="docpine.config.ts"
+import { defineConfig } from "docpine"
+
+export default defineConfig({
+  title: "My library",
+  site: "https://docs.example.com",
+})
+```
+
+If the site is below a path, as on GitHub Pages, include the path. Links and files then get it in front:
+
+```ts
+site: "https://your-name.github.io/your-repository",
+```
+
+## Try the build
+
+```npm
+npm run build
+npm run preview
+```
+
+This serves `dist/` at `http://localhost:4000`, with the base path if there is one.
+
+## GitHub Pages
+
+In the repository's settings, open **Pages** and set the source to **GitHub Actions**. Then add this file:
+
+```yaml title=".github/workflows/docs.yml"
+name: Docs
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # for the "last updated" dates
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+```
+
+Commit the lockfile too, because `npm ci` needs it.
+
+## Cloudflare
+
+Add this file next to `docpine.config.ts`, with a name of your own. It serves the site from Cloudflare Workers, without a script.
+
+```jsonc title="wrangler.jsonc"
+{
+  "name": "my-library-docs",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+Docpine's links have no slash at the end. `drop-trailing-slash` serves those addresses directly, where Cloudflare's default redirects each one first. `404-page` shows Docpine's page for addresses that don't exist.
+
+Then build and deploy:
+
+```npm
+npm run build
+npx wrangler deploy
+```
+
+The first time, Wrangler opens the browser to sign in. It keeps its own files in `.wrangler`, so add that folder to `.gitignore`.
+
+To use your own domain, add it to the file. The domain has to be in the same Cloudflare account, and the next deploy sets up its DNS record and certificate:
+
+```jsonc title="wrangler.jsonc"
+"routes": [{ "pattern": "docs.example.com", "custom_domain": true }],
+```
+
+To deploy after each push instead, connect the repository to the Worker in Cloudflare's dashboard and set the build command to `npm run build`.
+
+## Netlify and Vercel
+
+Connect the repository and use these settings. If the docs are in a folder of a larger repository, set that folder as the root directory.
+
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Framework        | None, or Other  |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
+
+## Cache headers
+
+Docpine's scripts and styles get a new name when their content changes, so browsers can keep them for good. Cloudflare and Netlify make browsers ask again on each visit instead. This file changes that on both:
+
+```text title="public/_headers"
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+```
+
+Don't shorten the rules to `/assets/*`. Resized images are in that folder too, and they keep their name when the picture changes. For the same reason, keep scripts and styles of your own out of `public/assets/`.
+
+## Last updated dates
+
+The dates come from git history. Many hosts fetch only the latest commit, and then Docpine leaves the dates out instead of showing wrong ones. To get them, make the host fetch everything, as `fetch-depth: 0` does above.
+
+## Faster builds
+
+Docpine keeps compiled pages and type data in `node_modules/.cache/docpine`. Keep that folder between builds, and only pages that changed are compiled again.

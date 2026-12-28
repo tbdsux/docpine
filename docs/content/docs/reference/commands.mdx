@@ -1,0 +1,25 @@
+---
+title: Commands
+description: What each docpine command does.
+---
+
+Run commands in the folder that has `docpine.config.ts`.
+
+| Command                | What it does                                                              |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `docpine dev`          | Starts the dev server with hot reload                                     |
+| `docpine build`        | Writes the static site to `dist/`                                         |
+| `docpine preview`      | Serves the built site locally                                             |
+| `docpine check`        | Finds broken links, bad frontmatter and type errors in code samples       |
+| `docpine eject <name>` | Copies a component into the project to edit                               |
+| `docpine mcp [folder]` | Starts a local [MCP server](../ai/mcp.mdx) for coding agents              |
+
+`dev` and `preview` take `--port` and `--host`. Without `--port`, `dev` starts at 3000 and moves up if that's taken, and `preview` uses 4000.
+
+`build` and `check` exit with code 1 when they find a problem, so they work as a step in CI:
+
+```yaml
+- run: npx docpine check
+```
+
+If Docpine itself fails, run the command with `DOCPINE_DEBUG=1` to see where.

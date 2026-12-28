@@ -1,0 +1,34 @@
+---
+title: Introduction
+description: What Docpine is, what it's good at and what it leaves out.
+---
+
+Docpine is a docs framework for libraries and SDKs. You write MDX and React, and it builds a static site. A content folder and one config file are enough; there's no app to maintain.
+
+```npm
+npm create docpine@latest my-docs
+```
+
+## What you get
+
+- **Readable without JavaScript.** All content and navigation work with scripts turned off. Tabs show every panel, and folders and menus still open.
+- **Small pages.** A page without live components loads about 92 KB of compressed JavaScript, and 88 KB of that is React and the router.
+- **Only React.** Pages, components and overrides are all React. There's no second component syntax to learn.
+- **Made for library docs.** [Live previews](./library/previews.mdx), a [playground](./library/playground.mdx), synced language tabs and a [generated API reference](./library/types.mdx) are built in.
+- **Rich pages.** [Math and diagrams](./writing/math.mdx), [tabs](./writing/components.mdx#tabs) and [images](./writing/images.mdx) that fit each screen are made when the site is built, so readers download no scripts for them.
+- **Checked samples.** [Snippets](./writing/code.mdx#code-from-your-source) come from your real source files, and `docpine check` finds broken links and type errors in samples.
+
+## What it leaves out
+
+Docpine 0.1 has no versioned docs, translations, OpenAPI pages or visual editor. It builds static files, so three optional features need something running elsewhere: [page feedback](./site/feedback.mdx), a [hosted MCP server](./ai/mcp.mdx#host-it) and [Ask AI](./ai/ask.mdx).
+
+[How it compares](./start/compare.mdx) puts Docpine next to Starlight, Fumadocs, Docusaurus and others.
+
+## Where to go next
+
+<Cards>
+  <Card title="Create a project" href="/docs/start/create">From nothing to a running site.</Card>
+  <Card title="Deploy" href="/docs/start/deploy">Put it on GitHub Pages, Cloudflare, Netlify or Vercel.</Card>
+  <Card title="Show a component" href="/docs/library/previews">A live preview and its source from one file.</Card>
+  <Card title="Config" href="/docs/reference/config">Every option.</Card>
+</Cards>

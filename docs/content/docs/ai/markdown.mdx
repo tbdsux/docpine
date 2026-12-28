@@ -1,0 +1,16 @@
+---
+title: Markdown for AI tools
+description: llms.txt and a plain Markdown copy of each page.
+---
+
+Every build writes these next to the pages. There's nothing to set up.
+
+| File                 | What it has                                    |
+| -------------------- | ---------------------------------------------- |
+| `/llms.txt`          | A list of every page, with links to the copies |
+| `/llms-full.txt`     | Every page in one file                         |
+| `/guides/install.md` | The page at `/guides/install`                  |
+
+The copies have no JSX. A preview becomes its source, a type table becomes a Markdown table, and tabs become what they hold, one after the other.
+
+The **Copy Markdown** button on each page copies the same text. Set [`site`](../reference/config.mdx) so the links in `llms.txt` are full addresses.

@@ -1,0 +1,39 @@
+---
+title: shadcn registry
+description: Show how to install a component from your registry.
+---
+
+If you publish components as a [shadcn registry](https://ui.shadcn.com/docs/registry), point Docpine at its `registry.json`:
+
+```ts title="docpine.config.ts"
+registry: { files: ["./registry.json"], install: "@acme/{name}" },
+```
+
+`install` is what goes after `shadcn add`. Without it, the command uses the item's URL below your registry's `homepage`.
+
+Then show an item in a page:
+
+```mdx
+<RegistryInstall name="button" />
+```
+
+Readers get two tabs. **Command** has the `shadcn add` command for each package manager. **Manual** has the same thing by hand: the packages, the other components it uses, its CSS and its source.
+
+## Show the code readers get
+
+Registry source isn't always what ends up in a project. shadcn swaps `IconPlaceholder` for the reader's icon library, for example. `showCode` can make the same change to previews and registry items:
+
+```ts title="docpine.config.ts"
+showCode: (code) => code.replaceAll("@/registry/ui", "@/components/ui"),
+```
+
+Return several versions to show them as tabs. Groups with the same `sync` switch together:
+
+```ts title="docpine.config.ts"
+showCode: async (code) => ({
+  sync: "icon-library",
+  versions: { Lucide: await toLucide(code), Tabler: await toTabler(code) },
+}),
+```
+
+It isn't used for previews with `controls`, because their code changes in the browser.
