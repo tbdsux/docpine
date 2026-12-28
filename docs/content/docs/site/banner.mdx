@@ -1,0 +1,18 @@
+---
+title: Banner
+description: Put news above the header of every page.
+---
+
+```ts title="docpine.config.ts"
+banner: { text: "Version 2 is out", href: "/blog/version-2" },
+```
+
+`href` is a page of your site or a full address. For text without a link, write only the text:
+
+```ts title="docpine.config.ts"
+banner: "We're moving to a new home on May 1",
+```
+
+Readers can close the banner, and it stays closed for them until the text changes. Without JavaScript, it's always there.
+
+For more than a line of text, [replace the `Banner` component](./components.mdx#override). It gets `site`, and shows only while the config has a `banner`.

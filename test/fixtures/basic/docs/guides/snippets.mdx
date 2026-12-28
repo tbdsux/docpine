@@ -1,0 +1,34 @@
+---
+title: Snippets
+---
+
+## Whole files
+
+```ts file="./src/snippet.ts"
+```
+
+## Regions
+
+```ts file="./src/snippet.ts#start"
+```
+
+## Types on hover
+
+```ts twoslash
+const retries: number = 3
+//    ^?
+const names = ["a", "b"].map((name) => name.toUpperCase())
+```
+
+## Marked lines
+
+```ts {2} title="marked.ts"
+const one = 1
+const two = 2
+const old = 3 // [!code --]
+const now = 4 // [!code ++]
+```
+
+| Option | Meaning |
+| ------ | ------- |
+| `a`    | The first |

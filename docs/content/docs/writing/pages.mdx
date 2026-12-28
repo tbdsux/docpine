@@ -1,0 +1,112 @@
+---
+title: Pages and navigation
+description: How files become pages, and how to change the sidebar.
+---
+
+Every `.mdx` or `.md` file in the content folder is a page.
+
+| File                         | URL               |
+| ---------------------------- | ----------------- |
+| `docs/index.mdx`             | `/`               |
+| `docs/guides/install.mdx`    | `/guides/install` |
+| `docs/guides/index.mdx`      | `/guides`         |
+| `docs/(basics)/install.mdx`  | `/install`        |
+| `docs/_note.mdx`             | none              |
+
+A folder in parentheses groups pages in the sidebar without changing their URLs. A file that starts with an underscore isn't a page, so you can import it into pages that share its text.
+
+## Frontmatter
+
+```yaml
+---
+title: Install
+description: Add the client to your project.
+---
+```
+
+Without a `title`, Docpine uses the first `#` heading, and then the file's name. [Frontmatter fields](../reference/pages.mdx#frontmatter) lists the rest.
+
+## The sidebar
+
+The sidebar follows the folders. An index page comes first, then the other pages and folders by title. To change that, add a `_meta.ts` to a folder:
+
+```ts title="docs/guides/_meta.ts"
+import { defineMeta } from "docpine"
+
+export default defineMeta({
+  title: "Learn",
+  collapsed: true,
+  order: ["install", "upload"],
+  labels: { upload: "Your first upload" },
+})
+```
+
+`title` and `collapsed` are about the folder itself. `order` and `labels` use the names of files and folders inside it. Anything `order` leaves out follows by title.
+
+`order` can also hold links, headings and lines:
+
+```ts title="docs/_meta.ts"
+export default defineMeta({
+  order: [
+    "install",
+    "---",
+    { title: "More" },
+    { title: "Blog", href: "/blog" },
+    { title: "Status", href: "https://status.example.com" },
+  ],
+})
+```
+
+A link to your own site starts with `/`, and `docpine check` finds broken ones.
+
+## Drafts and unlisted pages
+
+A page with `draft: true` shows in `docpine dev` and nowhere else. Builds and `docpine check` skip it, so a link to it from another page counts as broken there.
+
+A page with `unlisted: true` is built, and anyone with its address can open it. It isn't in the sidebar, search, the sitemap, `llms.txt` or the blog's lists, and it asks search engines to leave it out. That doesn't make it private.
+
+## Change one page
+
+```yaml
+---
+title: Install
+slug: /start/setup
+outline: 4
+next: ./upload.mdx
+head:
+  - meta: { name: keywords, content: "upload, resume" }
+---
+```
+
+- `slug` replaces the file's name in the address. When it starts with `/`, it replaces the whole path, below the project's own. Links to the file still work. Add a [redirect](../site/redirects.mdx#redirects) if the page was at another address before.
+- `outline` is the deepest heading level that **On this page** lists, or `false` for none.
+- `previous` and `next` change the links at the bottom, or hide one with `false`.
+- `sidebar: false` leaves the page out of the sidebar and keeps it everywhere else.
+- `head` adds `meta` and `link` tags, written as they are. For tags on every page, [replace `Head`](../site/components.mdx#what-you-can-replace).
+
+## Links
+
+Link to other pages by file, as on GitHub, or by URL. Both are checked, headings included:
+
+```mdx
+[Install](./install.mdx)
+[Options](/guides/upload#options)
+```
+
+Docpine adds the base path to links in pages. In a component file you write that yourself:
+
+```tsx
+<a href={`${import.meta.env.BASE_URL}guides/install`}>Install</a>
+```
+
+## Headings
+
+Each heading gets an id from its text. To keep an id when the text changes, write it after the heading:
+
+```mdx
+## Log in to your account [#login]
+```
+
+## Pages that lay themselves out
+
+Set `layout: page` for a page without the sidebar and outline, such as a landing page. It gets the full width, and it's left out of the sidebar. Put `className="not-prose"` on an element to keep the text styles away from what's inside.

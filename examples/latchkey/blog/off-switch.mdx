@@ -1,0 +1,18 @@
+---
+title: A single letter needs an off switch
+description: Why our home page has a checkbox that turns its shortcuts off.
+date: 2026-11-03
+author: Ines
+---
+
+The first version of our home page listened for C and T, and there was no way to stop it. It looked harmless. Then someone opened it while dictating an email.
+
+Speech software types what it hears. A sentence is a few dozen letters, and every C and T in it copied our install command or changed the keycaps.
+
+So the page now has a checkbox. Behind it is one option:
+
+```tsx
+useShortcut("c", copyInstall, { enabled })
+```
+
+If your app has shortcuts of a single letter, give people a switch, or [let them pick other keys](/guides/customize). Shortcuts with Command or Control don't have this problem, because nobody dictates those by accident.

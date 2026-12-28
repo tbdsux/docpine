@@ -1,0 +1,11 @@
+# Pages, whose blank lines and indents mean something to MDX
+**/*.md
+**/*.mdx
+CHANGELOG.md
+pnpm-lock.yaml
+dist
+.packs
+test-results
+test/fixtures/basic/components/ui
+test/fixtures/.*
+.changeset

@@ -1,0 +1,49 @@
+---
+title: MCP server
+description: Let coding agents search and read your docs.
+---
+
+## Run it locally
+
+`docpine mcp` serves the docs to a coding agent on the same machine. Give it the folder that has `docpine.config.ts`. In Claude Code, for docs in a `docs` folder:
+
+```bash
+claude mcp add my-docs -- npx --prefix ./docs docpine mcp ./docs
+```
+
+Other clients take the same command in their settings. Full paths work wherever the client starts it:
+
+```json
+{
+  "mcpServers": {
+    "my-docs": {
+      "command": "npx",
+      "args": ["--prefix", "/path/to/docs", "docpine", "mcp", "/path/to/docs"]
+    }
+  }
+}
+```
+
+It reads the files again as they change, so an agent sees edits it just made.
+
+## Tools
+
+| Tool          | What it does                                             |
+| ------------- | -------------------------------------------------------- |
+| `search_docs` | Finds sections by keyword, in one project or all of them |
+| `read_page`   | Returns a page as Markdown                               |
+| `list_pages`  | Lists every page                                         |
+
+## Host it
+
+To let your users' agents read the docs, deploy a small handler. It takes a `Request` and returns a `Response`, so it runs on Cloudflare Workers, Vercel, Netlify, Deno and Bun:
+
+```ts title="worker.ts"
+import { createMcpHandler } from "docpine/mcp"
+
+const handler = createMcpHandler({ site: "https://docs.example.com", name: "example-docs" })
+
+export default { fetch: (request: Request) => handler(request) }
+```
+
+It reads the search index and Markdown copies of the deployed site, so there's nothing else to upload. It checks for new content every five minutes, and it only ever returns pages of that site.

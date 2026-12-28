@@ -1,0 +1,55 @@
+---
+title: Feedback and analytics
+description: Ask whether a page helped, and send page views to your provider.
+---
+
+Both are off until you set them up, and then nothing extra loads.
+
+## Page feedback
+
+```ts title="docpine.config.ts"
+feedback: { endpoint: "https://api.example.com/docs-feedback" },
+```
+
+Each page asks "Was this page helpful?" and posts the answer to your endpoint as JSON:
+
+```json
+{ "page": "/guides/install", "helpful": false, "comment": "The command failed." }
+```
+
+`comment` is there only when the reader wrote one. Any 2xx status counts as received.
+
+The endpoint is public, so check what it gets. If it's on another domain, it has to allow the docs site with CORS headers, for the `content-type` header too.
+
+## Analytics
+
+Name a file that talks to your provider:
+
+```ts title="docpine.config.ts"
+analytics: "./analytics.ts",
+```
+
+```ts title="analytics.ts"
+import { init, track } from "your-provider"
+
+init("site-id")
+
+export function pageView({ path, title }: { path: string; title: string }) {
+  track("page", { path, title })
+}
+
+export function event(name: string, data: Record<string, unknown>) {
+  track(name, data)
+}
+```
+
+The file runs only in the browser. `pageView` is called for the first page and each one after it. `event` is called for these:
+
+| Event      | Data                  | When                              |
+| ---------- | --------------------- | --------------------------------- |
+| `search`   | `query`, `result`     | A reader opens a search result    |
+| `copy`     |                       | A reader copies a code block      |
+| `feedback` | `page`, `helpful`     | Feedback was received             |
+| `ask`      | `question`            | A reader asks the AI something    |
+
+Leave out either function if you don't need it.

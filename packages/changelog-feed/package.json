@@ -1,0 +1,40 @@
+{
+  "name": "@docpine/changelog-feed",
+  "version": "0.1.0",
+  "description": "A Docpine plugin that adds an RSS feed of new versions.",
+  "homepage": "https://docpine.tbdh.dev",
+  "bugs": "https://github.com/tbdsux/docpine/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbdsux/docpine.git",
+    "directory": "packages/changelog-feed"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@docpine/core": "workspace:*",
+    "hast-util-to-html": "^9.0.5",
+    "mdast-util-to-hast": "^13.2.0",
+    "mdast-util-to-string": "^4.0.0"
+  },
+  "peerDependencies": {
+    "docpine": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "docpine": "workspace:*"
+  }
+}

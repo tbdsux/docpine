@@ -1,0 +1,75 @@
+---
+title: How it compares
+description: Docpine next to Starlight, Fumadocs, Nextra, Docusaurus and VitePress.
+---
+
+All of these make good docs sites, and all are free and open source under the MIT license. They differ in what they run on, what comes built in and how much of the site you maintain yourself.
+
+<Callout type="note" title="Checked in December 2026">
+
+This page compares Docpine 0.1, Starlight 0.43, Fumadocs 17, Nextra 4.6, Docusaurus 3.10 and VitePress 1.6. We make Docpine, so check the parts that matter to you in the other projects' own docs.
+
+</Callout>
+
+## Which one to pick
+
+- **[Starlight](https://starlight.astro.build)** has the smallest pages here, translations and many community plugins. Pick it when your docs are mostly text, or when you don't use React.
+- **[Fumadocs](https://fumadocs.dev)** has the most features here, including OpenAPI pages, versions and component stories. Pick it when the docs belong inside a React app you already have, or when you want to own the code of the site.
+- **[Docusaurus](https://docusaurus.io)** has versioned docs, translations and a blog built in, and years of use behind it. Pick it for a large project that supports several versions at once.
+- **[VitePress](https://vitepress.dev)** is small and fast to set up. Pick it if you use Vue.
+- **[Nextra](https://nextra.site)** adds docs to Next.js with little code. Pick it if you want a Next.js app and nothing more. Its last release was in December 2025.
+- **Docpine** is for the docs of a React or TypeScript library. Pick it when you want live previews, a playground and type tables from a content folder and one config file, on pages that work without JavaScript.
+
+Docpine is also the newest. It's at version 0.1, few sites have used it, and the engine below it, Waku, is still a release candidate. If you need versioned docs, translations or OpenAPI pages today, pick one of the others.
+
+## What each is built on
+
+| Framework  | Runs on                                             | Components in pages                         | What you maintain                         |
+| ---------- | --------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
+| Docpine    | Waku, which you never touch                         | React                                       | Content and a config file                 |
+| Starlight  | Astro                                               | Astro, or React, Vue, Svelte and others     | An Astro project                          |
+| Fumadocs   | Next.js, React Router, TanStack Start, Waku or Astro | React                                      | The app: its routes, layouts and config   |
+| Nextra     | Next.js                                             | React                                       | A Next.js app                             |
+| Docusaurus | Its own setup for React                             | React                                       | Content and a config file                 |
+| VitePress  | Vite                                                | Vue                                         | Content and a config file                 |
+
+## Features
+
+- **Yes:** it's built in, or one setting away.
+- **Add-on:** the project's own docs show how to add it, with another package or some code.
+- **Community:** someone else makes a plugin for it.
+- **–** We didn't find one.
+
+| Feature                             | Docpine | Starlight | Fumadocs | Nextra | Docusaurus | VitePress |
+| ----------------------------------- | ------- | --------- | -------- | ------ | ---------- | --------- |
+| Live previews with prop controls    | Yes     | –         | Add-on   | –      | –          | –         |
+| Code that readers can edit and run  | Yes     | Community | –        | –      | Add-on     | –         |
+| Tables from TypeScript types        | Yes     | Community | Add-on   | Yes    | Community  | Community |
+| Types on hover in samples           | Yes     | Community | Add-on   | Yes    | Community  | Add-on    |
+| Broken links stop the build         | Yes     | Community | Add-on   | –      | Yes        | Yes       |
+| Search without a separate service   | Yes     | Yes       | Yes      | Add-on | Community  | Yes       |
+| `llms.txt` and Markdown copies      | Yes     | Community | Yes      | –      | Community  | Community |
+| MCP server for coding agents        | Yes     | Community | Add-on   | –      | Community  | –         |
+| Blog                                | Yes     | Community | Add-on   | Add-on | Yes        | –         |
+| Versioned docs                      | No      | Community | Yes      | –      | Yes        | –         |
+| Translations                        | No      | Yes       | Yes      | Yes    | Yes        | Yes       |
+| OpenAPI pages                       | No      | Community | Add-on   | –      | Community  | Community |
+
+## Page size and pages without JavaScript
+
+We put one page of text, a table and two code samples in a default site of each framework, built it for a static host and opened it in Chromium.
+
+| Framework  | JavaScript | Phone menu without JavaScript | Tabs without JavaScript |
+| ---------- | ---------- | ----------------------------- | ----------------------- |
+| Starlight  | 32 KB      | Opens                         | First panel only        |
+| VitePress  | 63 KB      | Doesn't open                  | First panel only        |
+| Docpine    | 92 KB      | Opens                         | Every panel             |
+| Docusaurus | 165 KB     | Doesn't open                  | First panel only        |
+| Nextra     | 246 KB     | Doesn't open                  | First panel only        |
+| Fumadocs   | 314 KB     | Doesn't open                  | First panel only        |
+
+All six put the page's text in the HTML, so it can be read with JavaScript off.
+
+The sizes are what the browser downloads when the page opens, compressed with gzip, including anything it fetches early for other pages. Most of Docpine's 92 KB is React and the router. Starlight and VitePress are smaller because their pages don't need React.
+
+Your own site will differ. Components, analytics and search services add to every framework, and some settings take away: VitePress, for example, has a mode that sends no JavaScript at all. Fumadocs was measured with its Next.js starter, and its other starters may be smaller.

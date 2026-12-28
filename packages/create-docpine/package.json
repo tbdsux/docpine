@@ -1,0 +1,36 @@
+{
+  "name": "create-docpine",
+  "version": "0.1.0",
+  "description": "Starts a new Docpine project.",
+  "keywords": [
+    "docs",
+    "documentation",
+    "mdx",
+    "react",
+    "static-site",
+    "library",
+    "sdk"
+  ],
+  "homepage": "https://docpine.tbdh.dev",
+  "bugs": "https://github.com/tbdsux/docpine/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbdsux/docpine.git",
+    "directory": "packages/create-docpine"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "bin": {
+    "create-docpine": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "template"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

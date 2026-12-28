@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.example.com",
+  "items": [
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@acme/button"],
+      "files": [{ "path": "registry/ui/badge.tsx", "type": "registry:ui" }],
+      "cssVars": { "light": { "badge": "red" } }
+    }
+  ]
+}

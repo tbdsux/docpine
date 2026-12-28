@@ -1,0 +1,32 @@
+---
+title: Frontmatter and _meta.ts
+description: The fields a page and a folder can set.
+---
+
+## Frontmatter
+
+| Field         | What it does                                                                                       |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `title`       | The page's title, and its name in the sidebar                                                      |
+| `description` | Shown below the title, in search results and in link previews                                      |
+| `image`       | The picture in [link previews](../site/redirects.mdx#link-previews), such as `/share.png`          |
+| `badge`       | A short label next to the title, such as "Beta"                                                    |
+| `layout`      | `docs`, or `page` for a [page that lays itself out](../writing/pages.mdx#pages-that-lay-themselves-out) |
+| `draft`       | `true` leaves the page [out of builds](../writing/pages.mdx#drafts-and-unlisted-pages)              |
+| `unlisted`    | `true` builds the page, but nothing leads to it                                                    |
+| `sidebar`     | `false` leaves the page out of the sidebar only                                                    |
+| `slug`        | Its [address](../writing/pages.mdx#change-one-page), in place of the file's name                   |
+| `outline`     | The deepest heading level "On this page" lists, from 2 to 6, or `false` for none. It's 3 by default. |
+| `previous`, `next` | The page to link to at the bottom, such as `./install.mdx`, or `false` for none               |
+| `head`        | More `meta` and `link` tags for the page, or [`jsonLd`](/docs/plugins/structured-data#describe-something-else) |
+| `date`        | When a blog post came out, such as `2026-03-14`. Posts need it.                                    |
+| `author`      | Who wrote a blog post: a name, or a list of them                                                   |
+| `tags`        | A list of a blog post's [tags](../site/blog.mdx#tags)                                              |
+
+You can add fields of your own. Docpine leaves them alone, and a component that replaces `PageHeader` can read them from `page.frontmatter`.
+
+## _meta.ts
+
+<TypeTable file="../packages/core/src/types.ts" type="Meta" />
+
+A name that doesn't match a file or folder fails the check.

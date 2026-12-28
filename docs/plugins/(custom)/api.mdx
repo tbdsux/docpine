@@ -1,0 +1,110 @@
+---
+title: Plugin API
+description: What a plugin gets, what it can change and when it runs.
+---
+
+This page has the details. To build your first one, start with [Write a plugin](./write.mdx).
+
+`docpine` exports every type here:
+
+```ts
+import type { FileTools, Page, Plugin } from "docpine"
+import type { PluginInput, PluginResult, SiteInfo } from "docpine"
+```
+
+## Plugin
+
+<TypeTable file="../packages/docpine/src/config.ts" type="Plugin" />
+
+`setup` can be async. Plugins run one at a time, in the order the config lists them, and each one sees what those before it changed.
+
+## What `setup` gets
+
+<TypeTable file="../packages/docpine/src/config.ts" type="PluginInput" />
+
+[Pages](#pages) and [site](#site) are described below.
+
+## What `setup` returns
+
+<TypeTable file="../packages/docpine/src/config.ts" type="PluginResult" />
+
+A plugin that only changes pages returns nothing.
+
+## When it runs
+
+1. Docpine reads all pages: the content folders, the API reference, the blog and the changelog.
+2. Plugins run.
+3. The sidebar, search, the sitemap and `llms.txt` are made from the pages as the plugins left them, and links are checked.
+4. A build renders the pages, then makes the files that plugins added.
+
+| Command           | `setup`                                                       | The function of a file       |
+| ----------------- | ------------------------------------------------------------- | ---------------------------- |
+| `docpine dev`     | At the start, and after a change to a page or what a page uses | Each time the file is opened |
+| `docpine build`   | Once                                                          | Once                         |
+| `docpine check`   | Once                                                          | Never                        |
+| `docpine mcp`     | When an agent asks, at most every two seconds                 | Never                        |
+| `docpine preview` | Never                                                         | Never                        |
+
+In `docpine dev`, `setup` gets fresh pages each time, so changes don't pile up. The plugin itself is made once, when the server starts or the config changes.
+
+## Pages
+
+Each page is one of these, and the list has generated pages too, such as the API reference and the blog's lists:
+
+<TypeTable file="../packages/core/src/types.ts" type="Page" />
+
+### What you can change
+
+| Field                                                                                   | Where it shows                                                              |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `title`, `description`                                                                  | The page, search, `llms.txt` and link previews. The title in the sidebar too. |
+| `updatedAt`                                                                             | Below the page, and in the sitemap                                          |
+| `frontmatter`: `image`, `head`, `badge`, `layout`, `unlisted`, `sidebar`, `previous`, `next` | The same places as when the [page's file](/docs/reference/pages) sets it   |
+| `frontmatter`: a field of your own                                                      | In [components](/docs/site/components) that get the page, such as `PageHeader` |
+
+- **Use `page.title`**, not `page.frontmatter.title`. Docpine has read that one by then, and the description too.
+- **Add to `head`**, or the page loses its own tags: `[...(page.frontmatter.head ?? []), tag]`. A tag is `{ meta }`, `{ link }` or `{ jsonLd }`, and an address in one needs the base path. A plugin can't add scripts.
+- **Keep your own fields plain.** They're saved as JSON, so a function is lost and a `Date` becomes text.
+
+### What you can't change
+
+- **Which pages there are.** A plugin can't add or remove one. To hide a page, set `unlisted`.
+- **Its address and its text.** Changing `url` or `id` breaks links to the page.
+- **The blog's lists.** They're made before plugins run, so a post that a plugin hides still shows there.
+
+## Site
+
+What the config says, for reading:
+
+<TypeTable file="../packages/ui/src/site.ts" type="SiteInfo" />
+
+The full address of a page is `site.origin + site.base + page.url`. `origin` is empty when the config has no `site`.
+
+## Files
+
+The key is the address, and the function returns text or bytes (`Uint8Array`). It can be async, and gets this:
+
+<TypeTable file="../packages/docpine/src/config.ts" type="FileTools" />
+
+- **Start with `/`, and leave out the base path.** With a site at `/docs`, `/humans.txt` is served at `/docs/humans.txt`.
+- **Write names as they are.** A space is a space, not `%20`.
+- **End with the right extension.** It decides what browsers take the file for.
+- **An address can be used once.** `/llms.txt`, a page's Markdown copy such as `/guides/install.md`, and the files of other plugins are taken.
+- **`public/` comes first.** A file with the same name there is used instead.
+
+Pages can link to these files, and `docpine check` knows they're there. An address in `page.frontmatter.image` gets the site's address and base path added.
+
+## Errors
+
+| What went wrong                                      | In a build                                      | In `docpine dev`                                       |
+| ---------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| `setup` throws, or a file's address can't be used    | A problem that stops it, and `docpine check` too | A warning, and the site runs without the plugin's files |
+| The function of a file throws                        | It stops, and names the plugin and the file     | Opening the file shows the error                       |
+
+`docpine check` doesn't make files, so it can't find an error in one.
+
+## Limits
+
+- **Import at the top of the file.** In your config, and in files of your project that it imports, `import()` fails with "module runner has been closed". That goes for `setup` and for the functions of files. In a plugin from a package, it works.
+- **Print with `console.error`.** `docpine mcp` answers over standard output, where `console.log` would get in between.
+- **Components, Markdown and styles have their own options.** They're [`components`, `mdx` and `theme`](/docs/reference/config) in the config, and a plugin can't set them.

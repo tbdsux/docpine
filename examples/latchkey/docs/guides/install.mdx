@@ -1,0 +1,56 @@
+---
+title: Install
+description: Add Latchkey to a React app and bind your first shortcut.
+---
+
+You need React 19.2 or newer. Latchkey has no other dependencies.
+
+<Steps>
+  <Step title="Add the package">
+
+```npm
+npm install @latchkey/react
+```
+
+  </Step>
+  <Step title="Bind a shortcut">
+
+Name the keys, and say what they do:
+
+```tsx twoslash title="editor.tsx" {4}
+import { useShortcut } from "@latchkey/react"
+
+export function Editor({ save }: { save: () => void }) {
+  useShortcut("mod+s", save)
+
+  return <textarea aria-label="Note" />
+}
+```
+
+  </Step>
+  <Step title="Try it">
+
+Press the keys. They work anywhere on this page:
+
+<Preview name="save" />
+
+  </Step>
+</Steps>
+
+`mod` is Command on a Mac and Control everywhere else. The browser's own action for the keys, here saving the page, doesn't happen.
+
+<Callout type="warning" title="Some keys can't be taken">
+
+Browsers keep a few for themselves, such as `mod+w`, `mod+t` and `mod+n`. A page never hears about them.
+
+</Callout>
+
+## When it listens
+
+The shortcut works from when the component appears until it goes away. To turn it off in between, pass `enabled`:
+
+```tsx
+useShortcut("mod+s", save, { enabled: hasChanges })
+```
+
+Next, bind [a sequence of keys](./sequences.mdx), or read how shortcuts behave [while people type](./typing.mdx).

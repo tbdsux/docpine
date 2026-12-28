@@ -1,0 +1,27 @@
+{
+  "name": "@docpine/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docpine dev",
+    "build": "docpine build",
+    "preview": "docpine preview",
+    "check": "docpine check",
+    "deploy": "docpine build && wrangler deploy"
+  },
+  "dependencies": {
+    "@docpine/changelog-feed": "workspace:*",
+    "@docpine/icons": "workspace:*",
+    "@docpine/og-image": "workspace:*",
+    "@docpine/robots": "workspace:*",
+    "@docpine/structured-data": "workspace:*",
+    "docpine": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "takumi-js": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "wrangler": "^4.177.0"
+  }
+}

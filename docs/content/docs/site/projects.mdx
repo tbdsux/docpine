@@ -1,0 +1,20 @@
+---
+title: Several projects
+description: Document more than one package in one site.
+---
+
+List the projects in place of `content`:
+
+```ts title="docpine.config.ts"
+export default defineConfig({
+  title: "Acme",
+  projects: [
+    { name: "sdk", title: "SDK", content: "./sdk", path: "/" },
+    { name: "cli", title: "CLI", content: "./cli", api: "../cli/src/index.ts" },
+  ],
+})
+```
+
+Each project has its own sidebar. A switcher in the header moves between them, and search can cover one project or all of them.
+
+A project's pages go below `/<name>`. Set `path` to put them somewhere else; one of them can be at `/`. If a project has no index page, its address opens its first page.

@@ -1,0 +1,54 @@
+---
+title: Theme
+description: Change colors, fonts and spacing in a CSS file.
+---
+
+Docpine uses Tailwind CSS 4 and the [tbdh-design](https://design.tbdh.dev/docs/styling) tokens. It sets both up, so you can use Tailwind classes in your components right away.
+
+Name a CSS file in the config, and change tokens in it:
+
+```ts title="docpine.config.ts"
+theme: "./theme.css",
+```
+
+```css title="theme.css"
+:root {
+  --primary: oklch(0.45 0.15 250);
+  --radius: 0.375rem;
+}
+
+.dark {
+  --primary: oklch(0.8 0.1 250);
+}
+```
+
+A theme made for shadcn/ui works as it is, because the names are the same.
+
+## Tokens
+
+| Token                                         | Used for                                 |
+| --------------------------------------------- | ---------------------------------------- |
+| `--background`, `--foreground`                | The page and its text                    |
+| `--muted`, `--muted-foreground`               | Code blocks, hover states, quieter text  |
+| `--card`, `--popover`                         | Cards, menus and dialogs                 |
+| `--primary`, `--primary-foreground`           | Strong buttons                           |
+| `--border`, `--input`, `--ring`               | Lines, fields and focus outlines         |
+| `--info`, `--success`, `--warning`, `--destructive` | Callouts and marked lines          |
+| `--radius`                                    | Rounded corners                          |
+| `--docs-font-sans`, `--docs-font-mono`        | Fonts                                    |
+
+## Fonts
+
+Install a font package and import it at the top of the theme:
+
+```css title="theme.css"
+@import "@fontsource-variable/inter";
+
+:root {
+  --docs-font-sans: "Inter Variable", sans-serif;
+}
+```
+
+## Dark mode
+
+The site follows the reader's system, with or without JavaScript. The button in the header switches it, and picking the system's own setting follows the system again. In your components, use Tailwind's `dark:` classes.

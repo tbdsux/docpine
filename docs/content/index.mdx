@@ -1,0 +1,116 @@
+---
+title: Docpine
+layout: page
+---
+
+import { Evidence, Hero } from "../components/landing"
+import { WithoutScripts } from "../components/without-scripts"
+import Sample from "./_sample.mdx"
+
+<Hero>
+<div>
+
+# Library docs that work with JavaScript off
+
+</div>
+<div>
+
+Docpine turns MDX, React and one config file into a static site. Text, navigation and tabs are plain HTML, and scripts only add to them.
+
+```bash
+npm create docpine@latest my-docs
+```
+
+<a href="/docs" className="button">Read the docs</a>
+
+</div>
+</Hero>
+
+<WithoutScripts page="docs/start/create" label="Create a project" next="#one-file-one-page" />
+
+## One file, one page
+
+Here's a file from this site, and what Docpine makes of it.
+
+<Evidence even>
+<div>
+
+```mdx file="./content/_sample.mdx" title="content/_sample.mdx"
+```
+
+</div>
+<div>
+
+<Sample />
+
+</div>
+</Evidence>
+
+<Evidence>
+<div>
+
+## Broken samples stop the build
+
+Code in your pages is checked against your real types, and links against your real pages. You hear about a mistake before your readers do.
+
+[Check your samples](./docs/writing/code.mdx)
+
+</div>
+<div>
+
+```text title="docpine check"
+docs/upload.mdx:8:1 - type error in the code sample:
+Type 'number' is not assignable to type 'string'. (TS2322)
+docs/index.mdx:5:1 - broken link "/nowhere": no page or
+file at /nowhere
+2 problems to fix.
+```
+
+</div>
+</Evidence>
+
+<Evidence>
+<div>
+
+## Your types are the reference
+
+Point Docpine at your entry file, and each export gets a page. Put a table like this one, which is Docpine's own, wherever you explain an option.
+
+[Document your types](./docs/library/types.mdx)
+
+</div>
+<div>
+
+<TypeTable file="../packages/docpine/src/config.ts" type="ApiConfig" />
+
+</div>
+</Evidence>
+
+<Evidence>
+<div>
+
+## Coding agents can read it too
+
+Every page has a Markdown copy next to it, `llms.txt` lists them all, and `docpine mcp` lets an agent search your docs.
+
+[Set it up for agents](./docs/ai/markdown.mdx)
+
+</div>
+<div>
+
+```md title="docs/start/create.md"
+# Create a project
+
+From nothing to a running docs site.
+
+You need Node 22.15 or newer.
+```
+
+</div>
+</Evidence>
+
+## When to pick something else
+
+Docpine is at version 0.1, and it's made for libraries. It has no versioned docs, translations or OpenAPI pages. If you need one of those today, [How it compares](./docs/start/compare.mdx) says which framework has it.
+
+If you don't, [create a project](./docs/start/create.mdx).

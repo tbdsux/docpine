@@ -1,0 +1,32 @@
+---
+title: Typing and fields
+description: When a key is a shortcut, and when it's a letter.
+---
+
+A shortcut on X shouldn't run when someone types "xylophone". So Latchkey ignores keys in inputs, text areas, selects and editable text.
+
+`whenTyping` changes that for one shortcut. Try both:
+
+<Preview name="typing" />
+
+Use it for shortcuts with a modifier that should work from anywhere, such as `mod+k` for search. A plain letter with `whenTyping` can't be typed any more.
+
+## Questions
+
+<Accordion title="Does a checkbox count as a field?" group="typing">
+
+No. Nobody types in a checkbox, a radio button, a slider or a button, so shortcuts run there.
+
+</Accordion>
+
+<Accordion title="What about Chinese, Japanese and Korean input?" group="typing">
+
+Keys that build up a character never run a shortcut, also with `whenTyping`.
+
+</Accordion>
+
+<Accordion title="What if something else on the page uses the key?" group="typing">
+
+If it calls `preventDefault()` first, Latchkey leaves the key alone. A menu that handles the arrow keys keeps them.
+
+</Accordion>

@@ -1,0 +1,25 @@
+---
+title: Version 2 has sequences
+description: Shortcuts such as G then D, and one renamed option.
+date: 2026-12-14
+author: Ines
+---
+
+You can now bind keys that are pressed one after another:
+
+```tsx
+useShortcut("g d", openDocs)
+```
+
+A page with forty shortcuts doesn't need forty good letters any more. [Sequences](/guides/sequences) has a live example and the details, such as how long the second key can take.
+
+## What to change
+
+One option has a new name, because nobody could tell from `typing: true` whether it meant "only" or "also":
+
+```tsx
+useShortcut("mod+k", openSearch, { typing: true }) // [!code --]
+useShortcut("mod+k", openSearch, { whenTyping: true }) // [!code ++]
+```
+
+That's all. The rest is in the [changelog](/changelog).

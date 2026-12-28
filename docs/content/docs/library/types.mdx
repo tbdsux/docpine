@@ -1,0 +1,54 @@
+---
+title: Types and API reference
+description: Tables and pages made from your TypeScript source.
+---
+
+Docpine reads your source with the TypeScript compiler, using the `tsconfig.json` closest to each file. When a type changes, the docs change with it.
+
+## A table for one type
+
+```mdx
+<TypeTable file="./src/upload.ts" type="UploadOptions" />
+```
+
+This is what a table looks like, for the options of a `_meta.ts` file:
+
+<TypeTable file="../packages/core/src/types.ts" type="Meta" />
+
+Descriptions come from doc comments, and defaults from `@default`. A property marked `@deprecated` says so. DOM attributes that a component inherits from React are left out.
+
+## A page for each export
+
+Name the file that exports your library's API:
+
+```ts title="docpine.config.ts"
+api: "./src/index.ts",
+```
+
+Every export gets a page at `/api/<name>`, with its signature, parameters, return type, properties, methods and examples. They have their own folder in the sidebar and show up in search. [Exports](/docs/reference/api) on this site is made that way.
+
+If a library has several entry points, list them:
+
+```ts title="docpine.config.ts"
+api: [
+  { entry: "./src/index.ts", path: "api/client", title: "Client API" },
+  { entry: "./src/server.ts", path: "api/server", title: "Server API" },
+],
+```
+
+## What it reads from comments
+
+```ts
+/**
+ * Uploads a file and resolves once it's stored. See {@link UploadOptions}.
+ *
+ * Text after the first paragraph goes on the page.
+ *
+ * @param file What to upload.
+ * @returns The stored file.
+ * @example
+ * await upload(file, { endpoint: "/upload" })
+ */
+```
+
+The first paragraph is the page's description. `{@link}` becomes a link when the name is one of your exports.

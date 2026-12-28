@@ -1,0 +1,5 @@
+# These files get a new name when their content changes. Resized images are in /assets/ too, and don't.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable

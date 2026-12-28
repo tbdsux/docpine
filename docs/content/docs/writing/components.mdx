@@ -1,0 +1,168 @@
+---
+title: Components for writing
+description: Callouts, tabs, steps, cards, accordions and file trees.
+---
+
+These work in every page without an import. None of them needs JavaScript.
+
+<Callout type="note">
+
+Leave an empty line between a tag and the Markdown inside it. Without one, MDX reads the text as part of the tag.
+
+</Callout>
+
+## Callout
+
+```mdx
+<Callout type="warning" title="Before you upgrade">
+
+Back up your data.
+
+</Callout>
+```
+
+<Callout type="warning" title="Before you upgrade">
+
+Back up your data.
+
+</Callout>
+
+`type` is `note`, `tip`, `warning` or `danger`. Without a `title`, the type is the title.
+
+GitHub's way to write them works too, with `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`:
+
+```md
+> [!TIP]
+> Uploads continue after a dropped connection.
+```
+
+> [!TIP]
+> Uploads continue after a dropped connection.
+
+## Tabs
+
+```mdx
+<Tabs sync="framework">
+  <Tab title="React">
+
+Call the hook in your component.
+
+  </Tab>
+  <Tab title="Vue">
+
+Install the plugin first.
+
+  </Tab>
+</Tabs>
+```
+
+<Tabs sync="framework">
+  <Tab title="React">
+
+Call the hook in your component.
+
+  </Tab>
+  <Tab title="Vue">
+
+Install the plugin first.
+
+  </Tab>
+</Tabs>
+
+A tab can hold anything a page can. Groups with the same `sync` switch together, and the choice is remembered. Without JavaScript, every tab shows under its title. For tabs that hold only code, [CodeTabs](./code.mdx#language-tabs) names them by itself.
+
+**On this page** leaves out headings inside a tab, because the tab can be closed. If a page imports a `Tabs` component of its own, or the config names one, that one is used.
+
+## Steps
+
+```mdx
+<Steps>
+  <Step title="Install it">
+
+Run the installer.
+
+  </Step>
+  <Step title="Start it">
+
+Open the app.
+
+  </Step>
+</Steps>
+```
+
+<Steps>
+  <Step title="Install it">
+
+Run the installer.
+
+  </Step>
+  <Step title="Start it">
+
+Open the app.
+
+  </Step>
+</Steps>
+
+## Cards
+
+```mdx
+<Cards>
+  <Card title="Previews" href="/docs/library/previews">Show a component running.</Card>
+  <Card title="Not a link">A card doesn't need one.</Card>
+</Cards>
+```
+
+<Cards>
+  <Card title="Previews" href="/docs/library/previews">Show a component running.</Card>
+  <Card title="Not a link">A card doesn't need one.</Card>
+</Cards>
+
+## Accordion
+
+```mdx
+<Accordion title="Does it resume?" group="faq">
+
+Yes, after a dropped connection.
+
+</Accordion>
+```
+
+<Accordion title="Does it resume?" group="faq">
+
+Yes, after a dropped connection.
+
+</Accordion>
+
+Accordions with the same `group` close each other. Add `open` to start with one open.
+
+## File tree
+
+```mdx
+<FileTree>
+- docs/
+  - index.mdx
+- docpine.config.ts
+</FileTree>
+```
+
+<FileTree>
+- docs/
+  - index.mdx
+- docpine.config.ts
+</FileTree>
+
+## Your own components
+
+Import a component in a page, or name it in the config to use it everywhere:
+
+```ts title="docpine.config.ts"
+components: { Chart: "./components/chart.tsx" },
+```
+
+Export it as the default export, or by the same name.
+
+Pages render when the site is built. That has three consequences:
+
+- **A component that uses hooks or event handlers needs `"use client"`** as the first line of its file. Docpine names the file when it's missing.
+- **Props from a page to such a component must be plain data.** A page can't pass it a function.
+- **A component can place its children, but shouldn't look inside them.** They're rendered before they reach the browser.

@@ -1,0 +1,38 @@
+---
+title: How it works
+description: What happens in a build, and what reaches the browser.
+---
+
+Docpine runs on [Waku](https://waku.gg), a small React framework built on Vite. You never touch Waku yourself, and only one folder of Docpine's code does.
+
+1. Docpine reads the content folder and makes a record of each page: its title, headings and links. [Plugins](/docs/plugins/api#when-it-runs) can change those records, and the sidebar is made from them.
+2. It compiles the MDX. Highlighting, snippets, type tables, previews, math and diagrams are filled in here.
+3. Waku renders every page to HTML. Layouts and MDX are server components, so they arrive finished.
+4. In the browser, components marked `"use client"` start up, and later page changes load without a full reload.
+
+## What reaches the browser
+
+A page without live components loads about 92 KB of compressed JavaScript. React and the router are 88 KB of that, and browsers keep them after the first page. The rest loads when it's needed:
+
+| Part                        | Loads                      |
+| --------------------------- | -------------------------- |
+| Search and its index        | When a reader opens search |
+| The playground's editor     | When a reader opens one    |
+| Ask AI                      | When a reader opens it     |
+| A preview's component       | On pages that show it      |
+| Feedback and analytics      | Only if you set them up    |
+
+## With JavaScript off
+
+| Part                      | What readers get               |
+| ------------------------- | ------------------------------ |
+| Links, sidebar, menu      | Work the same                  |
+| Tabs                      | Every panel, under its name    |
+| Dark mode                 | Follows the system             |
+| Previews                  | The rendered HTML and source   |
+| Larger images, diagrams   | Work the same                  |
+| Search, copy, playground  | The buttons are hidden         |
+
+## Browsers
+
+Chrome and Edge 123, Firefox 125 and Safari 17.5, or newer.

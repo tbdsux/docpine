@@ -1,0 +1,162 @@
+---
+title: Code
+description: Highlighting, tabs, snippets from source files and types on hover.
+---
+
+Code is highlighted when the site is built, so the highlighter never reaches the browser.
+
+## Titles and marked lines
+
+````mdx
+```ts title="upload.ts" {2}
+const file = input.files[0]
+await upload(file)
+```
+````
+
+```ts title="upload.ts" {2}
+const file = input.files[0]
+await upload(file)
+```
+
+End a line with `// [!code ++]` or `// [!code --]` to show a change. The copy button leaves removed lines out:
+
+```ts
+const retries = 1 // [!code --]
+const retries = 3 // [!code ++]
+```
+
+## Focus, errors and warnings
+
+End a line with `// [!code error]` or `// [!code warning]` to mark it:
+
+```ts
+await upload(null) // [!code error]
+await upload(hugeFile) // [!code warning]
+```
+
+`// [!code focus]` takes the color out of the other lines, until a reader points at the block:
+
+```ts
+const file = input.files[0]
+await upload(file) // [!code focus]
+console.log("Done")
+```
+
+## Line numbers
+
+````mdx
+```ts lineNumbers
+const file = input.files[0]
+await upload(file)
+```
+````
+
+```ts lineNumbers
+const file = input.files[0]
+await upload(file)
+```
+
+`lineNumbers=12` starts at 12.
+
+## Colors
+
+Code uses GitHub's colors. For others, name two [Shiki themes](https://shiki.style/themes):
+
+```ts title="docpine.config.ts"
+codeTheme: { light: "light-plus", dark: "dark-plus" },
+```
+
+The [playground](../library/playground.mdx) follows them. Code blocks keep the site's own background, so check that the lighter colors are easy to read on it.
+
+## Language tabs
+
+Put code blocks inside `<CodeTabs>`. Groups with the same `sync` switch together, on every page, and the choice is remembered.
+
+````mdx
+<CodeTabs sync="language">
+
+```ts
+import { upload } from "longshore"
+```
+
+```py
+from longshore import upload
+```
+
+</CodeTabs>
+````
+
+<CodeTabs sync="language">
+
+```ts
+import { upload } from "longshore"
+```
+
+```py
+from longshore import upload
+```
+
+</CodeTabs>
+
+A tab is named after its language. Use `title` for another name. Without JavaScript, every block shows, one below the other.
+
+## Package managers
+
+A block marked `npm` becomes tabs for npm, pnpm, Yarn and Bun. It understands `npm install`, `npm create`, `npm run` and `npx`.
+
+````mdx
+```npm
+npm install -D longshore
+```
+````
+
+```npm
+npm install -D longshore
+```
+
+## Code from your source
+
+A sample that's copied into the docs goes out of date. Point at the file instead:
+
+````mdx
+```tsx file="./previews/counter.tsx"
+```
+````
+
+The path starts at the folder with `docpine.config.ts`. To show a part of a file, mark it with region comments and name the region after a `#`:
+
+```ts title="src/upload.ts"
+// #region start
+export async function start(file: File) {
+  return upload(file)
+}
+// #endregion
+```
+
+````mdx
+```ts file="./src/upload.ts#start"
+```
+````
+
+A missing file or region stops the build.
+
+## Types on hover
+
+Add `twoslash` to a TypeScript block, and readers can point at a name, or move to it with the keyboard, to see its type:
+
+````mdx
+```ts twoslash
+const names = ["Ada", "Grace"].map((name) => name.toUpperCase())
+//    ^?
+```
+````
+
+```ts twoslash
+const names = ["Ada", "Grace"].map((name) => name.toUpperCase())
+//    ^?
+```
+
+A `// ^?` line below a name shows its type all the time. These blocks are type-checked, so a sample that no longer compiles fails `docpine check` with its file and line. They can import anything the docs project has installed, including your own library.
+
+If an error is the point of the sample, say which one with `// @errors: 2322` on the first line.

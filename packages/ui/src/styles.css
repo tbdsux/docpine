@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+/* Dark when the reader picked it, or when the system is dark and they didn't pick light. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+/* The tbdh-design tokens, https://design.tbdh.dev/docs/styling. */
+@theme inline {
+  --font-sans: var(--docs-font-sans);
+  --font-mono: var(--docs-font-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --shadow-2xs: 0 1px var(--shadow-color);
+  --shadow-xs: 0 1px 2px var(--shadow-color);
+  --shadow-sm: 0 1px 2px var(--shadow-color), 0 2px 4px var(--shadow-color);
+  --shadow-md: 0 1px 2px var(--shadow-color), 0 6px 12px -4px var(--shadow-color);
+  --shadow-lg: 0 2px 4px var(--shadow-color), 0 12px 24px -8px var(--shadow-color);
+  --shadow-xl: 0 2px 4px var(--shadow-color), 0 24px 48px -12px var(--shadow-color);
+  --shadow-2xl: 0 4px 8px var(--shadow-color), 0 32px 64px -16px var(--shadow-color);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light dark;
+  --docs-font-sans: ui-sans-serif, system-ui, sans-serif;
+  --docs-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.625rem;
+  --background: light-dark(oklch(1 0 0), oklch(0.15 0.008 260));
+  --foreground: light-dark(oklch(0.16 0.012 260), oklch(0.985 0.002 260));
+  --card: light-dark(oklch(1 0 0), oklch(0.2 0.01 260));
+  --card-foreground: light-dark(oklch(0.16 0.012 260), oklch(0.985 0.002 260));
+  --popover: light-dark(oklch(1 0 0), oklch(0.2 0.01 260));
+  --popover-foreground: light-dark(oklch(0.16 0.012 260), oklch(0.985 0.002 260));
+  --primary: light-dark(oklch(0.22 0.014 260), oklch(0.92 0.006 260));
+  --primary-foreground: light-dark(oklch(0.985 0.002 260), oklch(0.22 0.014 260));
+  --secondary: light-dark(oklch(0.967 0.004 260), oklch(0.27 0.012 260));
+  --secondary-foreground: light-dark(oklch(0.22 0.014 260), oklch(0.985 0.002 260));
+  --muted: light-dark(oklch(0.967 0.004 260), oklch(0.27 0.012 260));
+  --muted-foreground: light-dark(oklch(0.54 0.018 260), oklch(0.71 0.016 260));
+  --accent: light-dark(oklch(0.967 0.004 260), oklch(0.27 0.012 260));
+  --accent-foreground: light-dark(oklch(0.22 0.014 260), oklch(0.985 0.002 260));
+  --destructive: light-dark(oklch(0.54 0.22 27), oklch(0.704 0.191 22.216));
+  --success: light-dark(oklch(0.51 0.13 155), oklch(0.76 0.15 158));
+  --warning: light-dark(oklch(0.54 0.14 50), oklch(0.8 0.14 75));
+  --info: light-dark(oklch(0.53 0.18 258), oklch(0.72 0.14 255));
+  --border: light-dark(oklch(0.92 0.006 260), oklch(1 0 0 / 10%));
+  --input: light-dark(oklch(0.92 0.006 260), oklch(1 0 0 / 15%));
+  --ring: light-dark(oklch(0.7 0.016 260), oklch(0.56 0.016 260));
+  --shadow-color: light-dark(oklch(0.2 0.03 260 / 0.08), oklch(0 0 0 / 0.35));
+}
+:root.light {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  /* Room for the header above what a link leads to. Waku scrolls there itself, and ignores scroll-padding. */
+  main,
+  main [id],
+  :focus-visible {
+    @apply scroll-mt-20;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  kbd {
+    @apply rounded-sm bg-muted px-1 font-sans text-xs text-muted-foreground;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border bg-background px-2.5 text-sm font-medium hover:bg-muted disabled:opacity-50;
+  }
+  .icon-button {
+    @apply inline-flex size-8 cursor-pointer items-center justify-center rounded-lg hover:bg-foreground/10;
+  }
+
+  /* One sidebar for both layouts: a popover on small screens, always there on large ones. */
+  .docs-menu {
+    @apply m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r bg-background p-4 text-foreground backdrop:bg-black/30;
+  }
+  .docs-sidebar {
+    @variant md {
+      @apply sticky top-14 block h-[calc(100svh-3.5rem)] w-64 shrink-0 p-6 xl:w-68;
+    }
+  }
+
+  /* Styles for written text. Previews and anything else in `.not-prose` keep their own. */
+  .prose-docs {
+    @apply text-[0.9375rem] leading-7;
+    & > :first-child {
+      margin-top: 0;
+    }
+    :where(p, ul, ol, blockquote):not(:where(.not-prose, .not-prose *)) {
+      @apply my-4;
+    }
+    :where(h2):not(:where(.not-prose, .not-prose *)) {
+      @apply mt-12 mb-4 border-b pb-2 text-xl font-semibold tracking-tight;
+    }
+    :where(h3):not(:where(.not-prose, .not-prose *)) {
+      @apply mt-8 mb-3 text-lg font-semibold tracking-tight;
+    }
+    :where(h4, h5, h6):not(:where(.not-prose, .not-prose *)) {
+      @apply mt-6 mb-2 font-semibold;
+    }
+    :where(a:not(.heading-link, .card, .button)):not(:where(.not-prose, .not-prose *)) {
+      @apply font-medium underline underline-offset-4;
+    }
+    :where(ul):not(:where(.not-prose, .not-prose *)) {
+      @apply ml-6 list-disc;
+    }
+    :where(ol):not(:where(.not-prose, .not-prose *)) {
+      @apply ml-6 list-decimal;
+    }
+    :where(li):not(:where(.not-prose, .not-prose *)) {
+      @apply mt-2;
+    }
+    :where(li > p):not(:where(.not-prose, .not-prose *)) {
+      @apply my-1;
+    }
+    :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+      @apply border-l-2 pl-4 text-muted-foreground;
+    }
+    :where(hr):not(:where(.not-prose, .not-prose *)) {
+      @apply my-10;
+    }
+    :where(img, video):not(:where(.not-prose, .not-prose *)) {
+      @apply my-6 h-auto max-w-full rounded-xl;
+    }
+    :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
+      @apply rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em];
+    }
+  }
+  .heading-link::after {
+    content: "#";
+    @apply ml-2 font-normal text-muted-foreground opacity-0;
+  }
+  .heading-link:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  .table-scroll {
+    @apply my-6 overflow-x-auto;
+    & table {
+      @apply w-full text-sm;
+    }
+    & th {
+      @apply border-b px-3 py-2 text-left font-medium whitespace-nowrap;
+    }
+    & td {
+      @apply border-b px-3 py-2 align-top;
+    }
+  }
+
+  .prose-docs .steps {
+    @apply ml-3 list-none border-l pl-7;
+    counter-reset: step;
+    & > li {
+      @apply relative mt-0 pb-6;
+      counter-increment: step;
+    }
+    & > li::before {
+      content: counter(step);
+      @apply absolute top-0.5 -left-[2.625rem] flex size-7 items-center justify-center rounded-full border border-border bg-background text-xs font-medium;
+    }
+  }
+
+  .prose-docs .file-tree ul {
+    @apply my-0 ml-0 list-none;
+    & ul {
+      @apply ml-2 border-l pl-4;
+    }
+    & li {
+      @apply mt-1;
+    }
+    & li:has(> ul) {
+      @apply font-medium;
+    }
+    & li ul {
+      @apply font-normal;
+    }
+  }
+
+  .code-block pre {
+    @apply overflow-x-auto p-4 pr-12 font-mono leading-6;
+    & span {
+      color: light-dark(var(--shiki-light), var(--shiki-dark));
+    }
+    /* Marked by a bar and the page's own background, which keeps the code readable. */
+    & .line:is(.highlighted, .diff) {
+      @apply relative -mx-4 inline-block w-[calc(100%+4rem)] bg-background px-4;
+      box-shadow: inset 3px 0 var(--mark);
+    }
+    & .line.highlighted {
+      --mark: var(--info);
+    }
+    & .line.highlighted.warning {
+      --mark: var(--warning);
+    }
+    & .line.highlighted.error {
+      --mark: var(--destructive);
+    }
+    & .line.diff.add {
+      --mark: var(--success);
+    }
+    & .line.diff.remove {
+      --mark: var(--destructive);
+    }
+    & .line.diff::after {
+      content: "+";
+      color: var(--mark);
+      @apply absolute left-1.5;
+    }
+    & .line.diff.remove::after {
+      content: "-";
+    }
+    /* Gray keeps the contrast that fading the other lines would lose. */
+    &.has-focused:not(:hover) .line:not(.focused, .highlighted, .diff) {
+      filter: grayscale(1);
+    }
+    & .line.focused {
+      @apply relative -mx-4 inline-block w-[calc(100%+4rem)] bg-background px-4;
+    }
+    &.line-numbers {
+      counter-reset: line var(--line-start, 0);
+      & .line::before {
+        counter-increment: line;
+        content: counter(line);
+        @apply mr-4 inline-block w-5 text-right text-muted-foreground;
+      }
+    }
+  }
+  /* `!` wins over the utilities on the components inside. */
+  .tab-body {
+    @apply p-4;
+    & > :first-child {
+      @apply mt-0!;
+    }
+    & > :last-child {
+      @apply mb-0!;
+    }
+    /* Alone in its tab, one of these fills the box and uses its border. */
+    &:has(> :is(.code-block, .tabs, .preview-frame):only-child) {
+      @apply p-0;
+      & > * {
+        @apply rounded-t-none! border-0!;
+      }
+      /* Without JavaScript the panels are stacked, and only the last one is at the box's corners. */
+      html:not(.js) [role="tabpanel"]:not(:last-child) > & :is(.code-block, .tabs) {
+        @apply rounded-none!;
+      }
+    }
+  }
+  /* The large signs and tall brackets need a math font. Each system comes with one of these. */
+  .prose-docs math {
+    font-family: "STIX Two Math", "Cambria Math", "Noto Sans Math", math;
+  }
+  .math-block {
+    @apply my-6 overflow-x-auto py-1 text-lg;
+  }
+  .image-zoom {
+    @apply m-auto overflow-hidden rounded-xl border-0 bg-transparent p-0 backdrop:bg-black/80;
+    & img {
+      @apply block max-h-[95dvh] max-w-[95vw] bg-background;
+    }
+  }
+  /* Pele's names for its colors, https://pele.run/theming. */
+  .diagram {
+    --pele-bg: var(--background);
+    --pele-fg: var(--foreground);
+    --pele-muted: var(--muted-foreground);
+    --pele-line: var(--muted-foreground);
+    --pele-surface: var(--muted);
+    --pele-surface-alt: color-mix(in oklab, var(--muted) 50%, var(--background));
+    --pele-border: var(--ring);
+    --pele-accent: var(--info);
+    /* Labels on these have the page's background color, so each has to stand out from it. */
+    --pele-critical: var(--destructive);
+    --pele-series-1: var(--info);
+    --pele-series-2: var(--success);
+    --pele-series-3: var(--warning);
+    --pele-series-4: var(--destructive);
+    --pele-series-5: color-mix(in oklab, var(--info) 55%, var(--foreground));
+    --pele-series-6: color-mix(in oklab, var(--success) 55%, var(--foreground));
+    --pele-series-7: color-mix(in oklab, var(--warning) 55%, var(--foreground));
+    --pele-series-8: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+    --pele-radius: calc(var(--radius) * 0.6);
+    /* Labels are measured for this one when the site is built. */
+    --pele-font: Arial, Helvetica, "Liberation Sans", sans-serif;
+    --pele-font-mono: var(--docs-font-mono);
+    /* Scrolls on a phone, where the text of a wide one would get too small to read. */
+    & svg {
+      min-width: min(var(--diagram-width), 34rem);
+      @apply mx-auto;
+    }
+  }
+  .preview-frame {
+    @apply flex min-h-72 items-center justify-center p-6 sm:p-10;
+  }
+  /* CodeMirror adds its styles outside the layers, for a light page. Only `!` wins over those. */
+  .playground-code .cm-editor {
+    @apply max-h-128 bg-muted text-foreground outline-ring!;
+    & .cm-gutters {
+      @apply border-border! bg-muted! text-muted-foreground!;
+    }
+    & .cm-content {
+      @apply font-mono caret-foreground!;
+    }
+    & .cm-cursor {
+      @apply border-foreground!;
+    }
+    & :is(.cm-activeLine, .cm-activeLineGutter) {
+      @apply bg-foreground/3!;
+    }
+    & .cm-activeLineGutter {
+      @apply text-foreground!;
+    }
+    & :is(.cm-selectionBackground, .cm-selectionMatch) {
+      @apply bg-info/25!;
+    }
+    & :is(.cm-panels, .cm-tooltip, .cm-textfield, .cm-button, .cm-foldPlaceholder) {
+      @apply border-border! bg-popover! bg-none! text-popover-foreground!;
+    }
+  }
+
+  /* Types on hover, from Twoslash. */
+  .twoslash-hover {
+    @apply relative border-b border-dotted border-transparent;
+  }
+  .code-block:hover .twoslash-hover {
+    @apply border-muted-foreground/60;
+  }
+  .twoslash-popup-container {
+    @apply absolute top-full left-0 z-20 hidden w-max max-w-[min(32rem,80vw)] rounded-lg border bg-popover px-3 py-2 whitespace-pre-wrap text-popover-foreground shadow-md;
+  }
+  .twoslash-hover:is(:hover, :focus, :focus-within) > .twoslash-popup-container {
+    display: block;
+  }
+  .twoslash-popup-container code {
+    @apply bg-transparent p-0 text-[1em];
+  }
+  /* A `// ^?` comment shows the type on its own line. */
+  .twoslash-query-line {
+    @apply my-1 block w-max rounded-lg border bg-popover px-3 text-popover-foreground;
+    & .twoslash-popup-container {
+      @apply static inline border-0 p-0 shadow-none;
+    }
+  }
+  .twoslash-popup-docs {
+    @apply mt-1 border-t pt-1 font-sans text-muted-foreground;
+  }
+  /* A popup needs to leave the block it belongs to. */
+  .code-block:has(.twoslash-hover:is(:hover, :focus)) pre {
+    overflow: visible;
+  }
+}
+
+/* `js` is on <html> once scripts run. Outside the layers, so no utility can undo it. */
+html:not(.js) .needs-js,
+html.js .hide-with-js,
+html.banner-closed .site-banner,
+html.js .tabs > [role="tabpanel"][data-active="false"] {
+  display: none;
+}

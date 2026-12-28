@@ -1,0 +1,16 @@
+{
+  "name": "@docpine/fixture-writing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docpine dev",
+    "build": "docpine build"
+  },
+  "dependencies": {
+    "@docpine/og-image": "workspace:*",
+    "docpine": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "takumi-js": "catalog:"
+  }
+}

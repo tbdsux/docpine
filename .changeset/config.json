@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [["docpine", "create-docpine", "@docpine/core", "@docpine/mdx", "@docpine/ui", "@docpine/changelog-feed", "@docpine/icons", "@docpine/og-image", "@docpine/robots", "@docpine/structured-data"]],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}

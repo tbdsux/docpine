@@ -1,0 +1,17 @@
+{
+  "name": "@docpine/fixture-features",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docpine dev",
+    "build": "docpine build"
+  },
+  "dependencies": {
+    "@docpine/changelog-feed": "workspace:*",
+    "@docpine/icons": "workspace:*",
+    "@docpine/structured-data": "workspace:*",
+    "docpine": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

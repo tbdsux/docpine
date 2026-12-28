@@ -1,0 +1,14 @@
+// Serves the built docs from Cloudflare, with no Worker script. How it's deployed: "Deploy the docs" in the README.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "docpine-docs",
+  "compatibility_date": "2026-12-28",
+  // The first deploy adds the DNS record and the certificate.
+  "routes": [{ "pattern": "docpine.tbdh.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    // Docpine's links have no slash at the end. By default, each page load would be redirected to add one.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

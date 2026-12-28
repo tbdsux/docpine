@@ -1,0 +1,36 @@
+---
+title: Write a page
+description: The parts you'll use most.
+---
+
+Pages are MDX: Markdown that can hold React components. A file at `docs/guides/writing.mdx` becomes `/guides/writing`, and the sidebar follows the folders.
+
+## Code
+
+Give people a command for each package manager with one block:
+
+```npm
+npm install your-library
+```
+
+Or the same code in each language you support:
+
+<CodeTabs sync="language">
+
+```ts
+import { upload } from "your-library"
+```
+
+```py
+from your_library import upload
+```
+
+</CodeTabs>
+
+## Callouts
+
+<Callout type="tip">
+
+Run `npm run check` before you publish. It finds broken links, bad frontmatter and type errors in code samples.
+
+</Callout>
