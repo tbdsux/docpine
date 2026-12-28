@@ -25,6 +25,9 @@
     "./styles.css": "./src/styles.css",
     "./*": "./dist/*.js"
   },
+  "scripts": {
+    "prepublishOnly": "rm -rf dist tsconfig.tsbuildinfo && tsc -b"
+  },
   "publishConfig": {
     "access": "public"
   },

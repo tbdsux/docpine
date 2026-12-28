@@ -21,6 +21,9 @@
   "exports": {
     ".": "./dist/index.js"
   },
+  "scripts": {
+    "prepublishOnly": "rm -rf dist tsconfig.tsbuildinfo && tsc -b"
+  },
   "publishConfig": {
     "access": "public"
   },

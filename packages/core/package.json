@@ -23,6 +23,9 @@
     "./controls": "./dist/controls.js",
     "./search": "./dist/search.js"
   },
+  "scripts": {
+    "prepublishOnly": "rm -rf dist tsconfig.tsbuildinfo && tsc -b"
+  },
   "publishConfig": {
     "access": "public"
   },

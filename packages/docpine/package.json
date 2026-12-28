@@ -37,6 +37,9 @@
     "./ask": "./dist/server/ask.js",
     "./package.json": "./package.json"
   },
+  "scripts": {
+    "prepublishOnly": "rm -rf dist tsconfig.tsbuildinfo && tsc -b"
+  },
   "publishConfig": {
     "access": "public"
   },
