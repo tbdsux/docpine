@@ -1,4 +1,4 @@
-# Docpine
+# ![Docpine: library docs that work with JavaScript off](.github/banner.svg)
 
 A docs framework for libraries and SDKs. You write MDX and React, and it builds a static site that stays readable
 without JavaScript.
