@@ -28,8 +28,8 @@
     "access": "public"
   },
   "peerDependencies": {
+    "@docpine/kit": "workspace:^",
     "@vercel/og": "^1.4.0",
-    "docpine": "workspace:^",
     "react": "^19.3.1",
     "takumi-js": "^2.24.1"
   },
@@ -42,9 +42,9 @@
     }
   },
   "devDependencies": {
+    "@docpine/kit": "workspace:*",
     "@types/react": "catalog:",
     "@vercel/og": "^1.4.0",
-    "docpine": "workspace:*",
     "react": "catalog:",
     "sharp": "^0.35.6",
     "takumi-js": "catalog:"

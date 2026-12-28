@@ -11,10 +11,10 @@
   "dependencies": {
     "@docpine/changelog-feed": "workspace:*",
     "@docpine/icons": "workspace:*",
+    "@docpine/kit": "workspace:*",
     "@docpine/og-image": "workspace:*",
     "@docpine/robots": "workspace:*",
     "@docpine/structured-data": "workspace:*",
-    "docpine": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "takumi-js": "catalog:"

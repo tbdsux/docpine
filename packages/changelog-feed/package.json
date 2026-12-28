@@ -34,10 +34,10 @@
     "mdast-util-to-string": "^4.0.0"
   },
   "peerDependencies": {
-    "docpine": "workspace:^"
+    "@docpine/kit": "workspace:^"
   },
   "devDependencies": {
-    "@types/mdast": "^4.0.4",
-    "docpine": "workspace:*"
+    "@docpine/kit": "workspace:*",
+    "@types/mdast": "^4.0.4"
   }
 }

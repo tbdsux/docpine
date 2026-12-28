@@ -1,7 +1,7 @@
 import { changelogFeed } from "@docpine/changelog-feed"
 import { icons } from "@docpine/icons"
+import { defineConfig } from "@docpine/kit"
 import { structuredData } from "@docpine/structured-data"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Acme",

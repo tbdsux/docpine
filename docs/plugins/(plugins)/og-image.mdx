@@ -22,8 +22,8 @@ npm install @docpine/og-image takumi-js
   <Step title="Add it to the config">
 
 ```ts title="docpine.config.ts"
+import { defineConfig } from "@docpine/kit"
 import { ogImage } from "@docpine/og-image"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Longshore",
@@ -90,7 +90,7 @@ plugins: [
 `template` gets the page and the site, and returns an element. Write it in a file of its own, since the config can't hold JSX:
 
 ```tsx title="og.tsx"
-import type { Page, SiteInfo } from "docpine"
+import type { Page, SiteInfo } from "@docpine/kit"
 
 const background = {
   display: "flex",

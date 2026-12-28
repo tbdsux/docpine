@@ -34,13 +34,13 @@ async function check(manager, port) {
   if (manager === "npm")
     await run(
       "npm",
-      ["install", "--no-audit", "--no-fund", ...["docpine", "docpine-core", "docpine-mdx", "docpine-ui"].map(pack)],
+      ["install", "--no-audit", "--no-fund", ...["docpine-kit", "docpine-core", "docpine-mdx", "docpine-ui"].map(pack)],
       options
     )
   else {
     const file = path.join(project, "package.json")
     const json = JSON.parse(await readFile(file, "utf8"))
-    json.dependencies.docpine = `file:${pack("docpine")}`
+    json.dependencies["@docpine/kit"] = `file:${pack("docpine-kit")}`
     await writeFile(file, JSON.stringify(json, null, 2))
     await writeFile(
       path.join(project, "pnpm-workspace.yaml"),
@@ -49,7 +49,7 @@ async function check(manager, port) {
     await run("pnpm", ["install"], options)
   }
 
-  const bin = path.join(project, "node_modules/docpine/bin/docpine.js")
+  const bin = path.join(project, "node_modules/@docpine/kit/bin/docpine.js")
   await Promise.all([
     run(path.join(project, "node_modules/.bin/tsc"), ["-p", "."], options),
     run(process.execPath, [bin, "check"], options),

@@ -7,8 +7,8 @@ npm install @docpine/robots
 ```
 
 ```ts
+import { defineConfig } from "@docpine/kit"
 import { robots } from "@docpine/robots"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Acme",

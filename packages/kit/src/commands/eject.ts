@@ -57,11 +57,11 @@ export async function eject(root: string, name: string | undefined) {
   log.info(`Add this to ${path.basename(config.file)}:\n\n  components: { ${line} },`)
 }
 
-/** The component's source, with its neighbors imported from the package and its types from `docpine`. */
+/** The component's source, with its neighbors imported from the package and its types from `@docpine/kit`. */
 export const ejected = (code: string) =>
   code
     .replace(/(from |import\()"\.\/([\w-]+)\.js"/g, '$1"@docpine/ui/$2"')
-    .replace(/(import type [^"]* from )"@docpine\/core"/g, '$1"docpine"')
+    .replace(/(import type [^"]* from )"@docpine\/core"/g, '$1"@docpine/kit"')
 
 /** Adds a line to the config's `components`, or returns undefined when the file is written in a way this can't follow. */
 export function addComponent(text: string, line: string) {

@@ -23,11 +23,11 @@ shortcuts, with its own home page and theme.
 
 ## Packages
 
-Most people install only `docpine`. The rest are split out so each part can be tested and used alone.
+Most people install only `@docpine/kit`. The rest are split out so each part can be tested and used alone.
 
 | Package                                                | What it does                                                     |
 | ------------------------------------------------------ | ---------------------------------------------------------------- |
-| [`docpine`](packages/docpine)                          | Config, commands, page setup and everything that touches Waku    |
+| [`@docpine/kit`](packages/kit)                         | Config, commands, page setup and everything that touches Waku    |
 | [`@docpine/core`](packages/core)                       | Content loading, frontmatter, navigation, link checks and search |
 | [`@docpine/mdx`](packages/mdx)                         | Markdown, MDX, code samples, previews, type tables, API pages    |
 | [`@docpine/ui`](packages/ui)                           | The layout and the components for pages                          |
@@ -38,7 +38,7 @@ Most people install only `docpine`. The rest are split out so each part can be t
 | [`@docpine/structured-data`](packages/structured-data) | A plugin that tells search engines what each page is             |
 | [`create-docpine`](packages/create-docpine)            | Starts a new project                                             |
 
-Only `packages/docpine/src/waku` imports [Waku](https://waku.gg), so the engine can be replaced without rewriting the
+Only `packages/kit/src/waku` imports [Waku](https://waku.gg), so the engine can be replaced without rewriting the
 rest. Its version is pinned, because Docpine runs it through `unstable_` APIs. Run every test before upgrading it.
 
 ## Develop

@@ -1,5 +1,5 @@
+import { defineConfig } from "@docpine/kit"
 import { ogImage } from "@docpine/og-image"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Quill",

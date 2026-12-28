@@ -9,7 +9,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { afterAll, describe, expect, it } from "vitest"
 
 const repo = path.resolve(import.meta.dirname, "../../..")
-const bin = path.join(repo, "packages/docpine/bin/docpine.js")
+const bin = path.join(repo, "packages/kit/bin/docpine.js")
 const made: string[] = []
 afterAll(() => Promise.all(made.map((folder) => rm(folder, { recursive: true, force: true }))))
 
@@ -225,7 +225,7 @@ describe.concurrent("docpine", { timeout: 60_000 }, () => {
     // The fixture's config leads to pages that aren't in this copy.
     await writeFile(
       path.join(root, "docpine.config.ts"),
-      'import { defineConfig } from "docpine"\n\nexport default defineConfig({ title: "Pages", site: "https://a.dev/docs" })\n'
+      'import { defineConfig } from "@docpine/kit"\n\nexport default defineConfig({ title: "Pages", site: "https://a.dev/docs" })\n'
     )
     const { code, output } = await docpine(root, "build")
     expect(output).toContain("Built 2 pages")

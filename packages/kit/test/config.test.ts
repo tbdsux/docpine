@@ -432,10 +432,10 @@ describe("components", () => {
     expect(await componentModule("Card", {})).toMatch(/export \{ Card as default \} from ".*\/card\.js"/)
     expect(fileName("OnThisPage")).toBe("on-this-page")
   })
-  it("gets its types from `docpine` when it's ejected", () => {
+  it("gets its types from `@docpine/kit` when it's ejected", () => {
     expect(
       ejected('import type {\n  Heading,\n  Page,\n} from "@docpine/core"\nimport { Icon } from "./icons.js"\n')
-    ).toBe('import type {\n  Heading,\n  Page,\n} from "docpine"\nimport { Icon } from "@docpine/ui/icons"\n')
+    ).toBe('import type {\n  Heading,\n  Page,\n} from "@docpine/kit"\nimport { Icon } from "@docpine/ui/icons"\n')
   })
   it("is added to the config wherever it can go", () => {
     const line = 'Card: "./components/card.tsx"'

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-import type { Page, SiteInfo } from "docpine"
+import type { Page, SiteInfo } from "@docpine/kit"
 import sharp from "sharp"
 import { expect, it } from "vitest"
 

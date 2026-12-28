@@ -3,7 +3,7 @@ import { cp, rm } from "node:fs/promises"
 import path from "node:path"
 import { promisify } from "node:util"
 
-import { serveFolder } from "../../packages/docpine/dist/commands/preview.js"
+import { serveFolder } from "../../packages/kit/dist/commands/preview.js"
 import { repo, sites } from "./sites.ts"
 
 const run = promisify(execFile)
@@ -19,7 +19,7 @@ export default async function setup() {
         verbatimSymlinks: true,
         filter: (source) => !/\/(dist|node_modules\/\.(cache|docpine|vite))$/.test(source),
       })
-      await run(process.execPath, [path.join(repo, "packages/docpine/bin/docpine.js"), "build"], {
+      await run(process.execPath, [path.join(repo, "packages/kit/bin/docpine.js"), "build"], {
         cwd: folder,
         env: {
           ...process.env,

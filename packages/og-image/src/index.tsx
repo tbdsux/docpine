@@ -1,5 +1,5 @@
 import type { ImageResponseOptions as VercelOptions } from "@vercel/og"
-import type { Page, Plugin, SiteInfo } from "docpine"
+import type { Page, Plugin, SiteInfo } from "@docpine/kit"
 import type { ReactElement } from "react"
 import type { ImageResponseOptions as TakumiOptions } from "takumi-js/response"
 

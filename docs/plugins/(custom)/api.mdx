@@ -5,28 +5,28 @@ description: What a plugin gets, what it can change and when it runs.
 
 This page has the details. To build your first one, start with [Write a plugin](./write.mdx).
 
-`docpine` exports every type here:
+`@docpine/kit` exports every type here:
 
 ```ts
-import type { FileTools, Page, Plugin } from "docpine"
-import type { PluginInput, PluginResult, SiteInfo } from "docpine"
+import type { FileTools, Page, Plugin } from "@docpine/kit"
+import type { PluginInput, PluginResult, SiteInfo } from "@docpine/kit"
 ```
 
 ## Plugin
 
-<TypeTable file="../packages/docpine/src/config.ts" type="Plugin" />
+<TypeTable file="../packages/kit/src/config.ts" type="Plugin" />
 
 `setup` can be async. Plugins run one at a time, in the order the config lists them, and each one sees what those before it changed.
 
 ## What `setup` gets
 
-<TypeTable file="../packages/docpine/src/config.ts" type="PluginInput" />
+<TypeTable file="../packages/kit/src/config.ts" type="PluginInput" />
 
 [Pages](#pages) and [site](#site) are described below.
 
 ## What `setup` returns
 
-<TypeTable file="../packages/docpine/src/config.ts" type="PluginResult" />
+<TypeTable file="../packages/kit/src/config.ts" type="PluginResult" />
 
 A plugin that only changes pages returns nothing.
 
@@ -84,7 +84,7 @@ The full address of a page is `site.origin + site.base + page.url`. `origin` is 
 
 The key is the address, and the function returns text or bytes (`Uint8Array`). It can be async, and gets this:
 
-<TypeTable file="../packages/docpine/src/config.ts" type="FileTools" />
+<TypeTable file="../packages/kit/src/config.ts" type="FileTools" />
 
 - **Start with `/`, and leave out the base path.** With a site at `/docs`, `/humans.txt` is served at `/docs/humans.txt`.
 - **Write names as they are.** A space is a space, not `%20`.

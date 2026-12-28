@@ -1,4 +1,4 @@
-import type { Page, SiteInfo } from "docpine"
+import type { Page, SiteInfo } from "@docpine/kit"
 import { expect, it } from "vitest"
 
 import { structuredData } from "../dist/index.js"

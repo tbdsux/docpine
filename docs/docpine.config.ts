@@ -1,9 +1,9 @@
 import { changelogFeed } from "@docpine/changelog-feed"
 import { icons } from "@docpine/icons"
+import { defineConfig } from "@docpine/kit"
 import { ogImage } from "@docpine/og-image"
 import { robots } from "@docpine/robots"
 import { structuredData } from "@docpine/structured-data"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Docpine",
@@ -16,7 +16,7 @@ export default defineConfig({
       title: "Docs",
       content: "./content",
       path: "/",
-      api: { entry: "../packages/docpine/src/index.ts", path: "docs/reference/api", title: "Exports" },
+      api: { entry: "../packages/kit/src/index.ts", path: "docs/reference/api", title: "Exports" },
     },
     { name: "plugins", title: "Plugins", content: "./plugins", path: "/docs/plugins" },
   ],
@@ -30,6 +30,6 @@ export default defineConfig({
     { title: "Plugins", href: "/docs/plugins" },
   ],
   math: true,
-  changelog: "../packages/docpine/CHANGELOG.md",
+  changelog: "../packages/kit/CHANGELOG.md",
   plugins: [ogImage({ renderer: "takumi" }), icons(), robots(), changelogFeed(), structuredData()],
 })

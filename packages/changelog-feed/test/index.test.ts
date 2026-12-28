@@ -4,8 +4,8 @@ import path from "node:path"
 
 import { afterEach, expect, it, vi } from "vitest"
 
-import { resolveConfig, type Config } from "../../docpine/dist/config.js"
-import { loadSite } from "../../docpine/dist/site.js"
+import { resolveConfig, type Config } from "../../kit/dist/config.js"
+import { loadSite } from "../../kit/dist/site.js"
 import { changelogFeed } from "../dist/index.js"
 
 afterEach(() => vi.unstubAllGlobals())

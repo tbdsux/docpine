@@ -7,8 +7,8 @@ npm install @docpine/og-image takumi-js
 ```
 
 ```ts
+import { defineConfig } from "@docpine/kit"
 import { ogImage } from "@docpine/og-image"
-import { defineConfig } from "docpine"
 
 export default defineConfig({
   title: "Acme",

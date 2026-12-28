@@ -7,8 +7,8 @@
     "build": "docpine build"
   },
   "dependencies": {
+    "@docpine/kit": "workspace:*",
     "@docpine/og-image": "workspace:*",
-    "docpine": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "takumi-js": "catalog:"

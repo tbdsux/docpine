@@ -6,7 +6,7 @@ description: Change pages and add files with a few lines of TypeScript.
 A plugin is an object with a `name` and a `setup` function. It can live in your config. This one adds a `humans.txt`, which says who made the site:
 
 ```ts title="docpine.config.ts"
-import { defineConfig, type Plugin } from "docpine"
+import { defineConfig, type Plugin } from "@docpine/kit"
 
 const humans: Plugin = {
   name: "humans",
@@ -140,7 +140,7 @@ docpine.config.ts - the plugin "humans" failed: set `site` first
 To use a plugin in several projects, export a function that takes options and returns the plugin:
 
 ```ts title="src/index.ts"
-import type { Plugin } from "docpine"
+import type { Plugin } from "@docpine/kit"
 
 export type HumansOptions = {
   /** Who made the site. */
@@ -166,7 +166,7 @@ Compile it to JavaScript before you publish, because Node doesn't run TypeScript
   "type": "module",
   "exports": "./dist/index.js",
   "files": ["dist"],
-  "peerDependencies": { "docpine": "^0.1.0" }
+  "peerDependencies": { "@docpine/kit": "^0.1.0" }
 }
 ```
 

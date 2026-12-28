@@ -1,4 +1,4 @@
-import type { Plugin } from "docpine"
+import type { Plugin } from "@docpine/kit"
 
 export type RobotsOptions = {
   /** Paths that crawlers should stay out of, such as "/drafts". */

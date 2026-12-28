@@ -1,4 +1,4 @@
-import type { Page, Plugin, SiteInfo } from "docpine"
+import type { Page, Plugin, SiteInfo } from "@docpine/kit"
 
 /** Tells search engines what each page is, as JSON-LD. */
 export function structuredData(): Plugin {

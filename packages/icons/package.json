@@ -31,9 +31,9 @@
     "sharp": "^0.35.6"
   },
   "peerDependencies": {
-    "docpine": "workspace:^"
+    "@docpine/kit": "workspace:^"
   },
   "devDependencies": {
-    "docpine": "workspace:*"
+    "@docpine/kit": "workspace:*"
   }
 }

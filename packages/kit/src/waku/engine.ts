@@ -52,14 +52,19 @@ const entries: Plugin = {
   },
 }
 
-/** A project installs only `docpine`, so Vite has to find Waku and React through it. */
+/** A project installs only `@docpine/kit`, so Vite has to find Waku and React through it. */
 const dependencies = (site: ResolvedConfig): Plugin => ({
   name: "docpine:dependencies",
   async configEnvironment(name, config, { command }) {
-    const through = (id: string) => (id.startsWith("docpine >") ? id : `docpine > ${id}`)
+    const through = (id: string) => (id.startsWith("@docpine/kit >") ? id : `@docpine/kit > ${id}`)
     config.optimizeDeps ??= {}
     config.optimizeDeps.include = config.optimizeDeps.include?.map(through)
-    config.optimizeDeps.exclude = [...(config.optimizeDeps.exclude ?? []), "docpine", "@docpine/ui", "@docpine/core"]
+    config.optimizeDeps.exclude = [
+      ...(config.optimizeDeps.exclude ?? []),
+      "@docpine/kit",
+      "@docpine/ui",
+      "@docpine/core",
+    ]
 
     if (name === "client") {
       // Vite starts from the pages, which it can't read as MDX. Without this it finds a
@@ -76,16 +81,16 @@ const dependencies = (site: ResolvedConfig): Plugin => ({
       // Loaded on demand, so Vite wouldn't find them until a reader opens the dialog.
       config.optimizeDeps.include = [
         ...(config.optimizeDeps.include ?? []),
-        "docpine > react",
-        "docpine > react/jsx-runtime",
-        "docpine > react/jsx-dev-runtime",
-        "docpine > react-dom",
-        "docpine > @docpine/ui > sucrase",
-        "docpine > @docpine/ui > codemirror",
-        "docpine > @docpine/ui > @codemirror/lang-javascript",
-        "docpine > @docpine/ui > @codemirror/language",
-        "docpine > @docpine/ui > @lezer/highlight",
-        "docpine > @docpine/core > minisearch",
+        "@docpine/kit > react",
+        "@docpine/kit > react/jsx-runtime",
+        "@docpine/kit > react/jsx-dev-runtime",
+        "@docpine/kit > react-dom",
+        "@docpine/kit > @docpine/ui > sucrase",
+        "@docpine/kit > @docpine/ui > codemirror",
+        "@docpine/kit > @docpine/ui > @codemirror/lang-javascript",
+        "@docpine/kit > @docpine/ui > @codemirror/language",
+        "@docpine/kit > @docpine/ui > @lezer/highlight",
+        "@docpine/kit > @docpine/core > minisearch",
       ]
     }
 
@@ -97,7 +102,7 @@ const dependencies = (site: ResolvedConfig): Plugin => ({
       resolve: {
         noExternal: [
           ...[external ?? []].flat(),
-          "docpine",
+          "@docpine/kit",
           "@docpine/ui",
           "@docpine/core",
           ...(await neighborPackages(site)),

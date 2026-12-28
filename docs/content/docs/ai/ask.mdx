@@ -8,14 +8,14 @@ Ask AI is off by default. To turn it on, you deploy a handler that holds your AP
 <Steps>
   <Step title="Deploy the handler">
 
-Install `docpine` and `@anthropic-ai/sdk` in the project you deploy from:
+Install `@docpine/kit` and `@anthropic-ai/sdk` in the project you deploy from:
 
 ```npm
-npm install docpine @anthropic-ai/sdk
+npm install @docpine/kit @anthropic-ai/sdk
 ```
 
 ```ts title="api/ask.ts"
-import { createAskHandler } from "docpine/ask"
+import { createAskHandler } from "@docpine/kit/ask"
 
 const handler = createAskHandler({
   site: "https://docs.example.com",

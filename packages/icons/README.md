@@ -8,7 +8,7 @@ npm install @docpine/icons
 
 ```ts
 import { icons } from "@docpine/icons"
-import { defineConfig } from "docpine"
+import { defineConfig } from "@docpine/kit"
 
 export default defineConfig({
   title: "Acme",

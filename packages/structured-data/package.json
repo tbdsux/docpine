@@ -28,9 +28,9 @@
     "access": "public"
   },
   "peerDependencies": {
-    "docpine": "workspace:^"
+    "@docpine/kit": "workspace:^"
   },
   "devDependencies": {
-    "docpine": "workspace:*"
+    "@docpine/kit": "workspace:*"
   }
 }

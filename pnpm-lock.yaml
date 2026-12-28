@@ -196,6 +196,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.2.0
         version: 3.2.0
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:packages/kit
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -214,9 +217,6 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^8.77.0
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
-      docpine:
-        specifier: workspace:*
-        version: link:packages/docpine
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -244,6 +244,9 @@ importers:
       '@docpine/icons':
         specifier: workspace:*
         version: link:../packages/icons
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../packages/kit
       '@docpine/og-image':
         specifier: workspace:*
         version: link:../packages/og-image
@@ -253,9 +256,6 @@ importers:
       '@docpine/structured-data':
         specifier: workspace:*
         version: link:../packages/structured-data
-      docpine:
-        specifier: workspace:*
-        version: link:../packages/docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -275,6 +275,9 @@ importers:
 
   examples/latchkey:
     dependencies:
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../../packages/kit
       '@fontsource-variable/atkinson-hyperlegible-mono':
         specifier: ^6.0.0
         version: 6.0.0
@@ -284,9 +287,6 @@ importers:
       '@fontsource-variable/national-park':
         specifier: ^6.0.0
         version: 6.0.0
-      docpine:
-        specifier: workspace:*
-        version: link:../../packages/docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -313,12 +313,12 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
     devDependencies:
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../kit
       '@types/mdast':
         specifier: ^4.0.4
         version: 4.0.4
-      docpine:
-        specifier: workspace:*
-        version: link:../docpine
 
   packages/core:
     dependencies:
@@ -359,7 +359,17 @@ importers:
 
   packages/create-docpine: {}
 
-  packages/docpine:
+  packages/icons:
+    dependencies:
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.8)
+    devDependencies:
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../kit
+
+  packages/kit:
     dependencies:
       '@docpine/core':
         specifier: workspace:*
@@ -375,22 +385,22 @@ importers:
         version: 1.32.3(supports-color@8.1.1)(zod@4.6.7)
       '@tailwindcss/vite':
         specifier: ^4.3.5
-        version: 4.3.5(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.3.5(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
       react-server-dom-webpack:
         specifier: ~19.3.1
-        version: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+        version: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
       vite:
         specifier: ^8.4.6
-        version: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+        version: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       vitefu:
         specifier: ^1.1.4
-        version: 1.1.4(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 1.1.4(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       waku:
         specifier: 1.0.0-rc.8
-        version: 1.0.0-rc.8(@types/node@22.20.8)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(terser@5.51.4)(yaml@2.9.1)
+        version: 1.0.0-rc.8(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(terser@5.51.4)(yaml@2.9.1)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -410,16 +420,6 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-
-  packages/icons:
-    dependencies:
-      sharp:
-        specifier: ^0.35.6
-        version: 0.35.6(@types/node@22.20.8)
-    devDependencies:
-      docpine:
-        specifier: workspace:*
-        version: link:../docpine
 
   packages/mdx:
     dependencies:
@@ -487,15 +487,15 @@ importers:
 
   packages/og-image:
     devDependencies:
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../kit
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
       '@vercel/og':
         specifier: ^1.4.0
         version: 1.4.0(@types/node@22.20.8)
-      docpine:
-        specifier: workspace:*
-        version: link:../docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -508,15 +508,15 @@ importers:
 
   packages/robots:
     devDependencies:
-      docpine:
+      '@docpine/kit':
         specifier: workspace:*
-        version: link:../docpine
+        version: link:../kit
 
   packages/structured-data:
     devDependencies:
-      docpine:
+      '@docpine/kit':
         specifier: workspace:*
-        version: link:../docpine
+        version: link:../kit
 
   packages/ui:
     dependencies:
@@ -560,6 +560,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../../../packages/kit
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
@@ -569,9 +572,6 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      docpine:
-        specifier: workspace:*
-        version: link:../../../packages/docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -587,12 +587,12 @@ importers:
       '@docpine/icons':
         specifier: workspace:*
         version: link:../../../packages/icons
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../../../packages/kit
       '@docpine/structured-data':
         specifier: workspace:*
         version: link:../../../packages/structured-data
-      docpine:
-        specifier: workspace:*
-        version: link:../../../packages/docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -614,12 +614,12 @@ importers:
 
   test/fixtures/writing:
     dependencies:
+      '@docpine/kit':
+        specifier: workspace:*
+        version: link:../../../packages/kit
       '@docpine/og-image':
         specifier: workspace:*
         version: link:../../../packages/og-image
-      docpine:
-        specifier: workspace:*
-        version: link:../../../packages/docpine
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -4895,12 +4895,12 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.5
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.5
 
-  '@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
-      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
   '@takumi-rs/core-darwin-arm64@2.24.1':
     optional: true
@@ -5091,12 +5091,12 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vitejs/plugin-react@6.4.0(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.4.0(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
-  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
       es-module-lexer: 3.0.6
@@ -5108,10 +5108,10 @@ snapshots:
       srvx: 1.0.11
       strip-literal: 4.0.0
       turbo-stream: 3.2.1
-      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     optionalDependencies:
-      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
 
   '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
@@ -6560,13 +6560,14 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
 
-  minimizer-webpack-plugin@5.16.2(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
+  minimizer-webpack-plugin@5.16.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+      schema-utils: 4.8.7(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
       terser: 5.51.4
-      webpack: 5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
+      webpack: 5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
     optionalDependencies:
+      esbuild: 0.28.2
       lightningcss: 1.33.0
       postcss: 8.5.35
       sharp: 0.35.6(@types/node@22.20.8)
@@ -6730,13 +6731,13 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
+  react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
     dependencies:
       acorn-loose: 8.5.2
       neo-async: 2.6.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      webpack: 5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
+      webpack: 5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
       webpack-sources: 3.8.1
 
   react@19.3.1: {}
@@ -6899,14 +6900,14 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  schema-utils@4.8.7(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
+  schema-utils@4.8.7(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1
       ajv-keywords: 5.2.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
+      webpack: 5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))
 
   semver@7.8.6: {}
 
@@ -7296,24 +7297,9 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.1
 
-  vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.35
-      rolldown: 1.6.0
-      tinyglobby: 0.2.17
+  vitefu@1.1.4(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
     optionalDependencies:
-      '@types/node': 22.20.8
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      napi-windows-process-start-time: 0.1.0
-      terser: 5.51.4
-      yaml: 2.9.1
-
-  vitefu@1.1.4(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
-    optionalDependencies:
-      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
   vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
@@ -7339,22 +7325,22 @@ snapshots:
 
   w3c-keyname@2.2.8: {}
 
-  waku@1.0.0-rc.8(@types/node@22.20.8)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(terser@5.51.4)(yaml@2.9.1):
+  waku@1.0.0-rc.8(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       '@hono/aws-lambda': 1.0.4(hono@5.0.6)
       '@hono/bun': 1.0.3(hono@5.0.6)
       '@hono/node-server': 2.2.0(hono@5.0.6)
-      '@vitejs/plugin-react': 6.4.0(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitejs/plugin-react': 6.4.0(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       dotenv: 18.0.10
       hono: 5.0.6
       magic-string: 1.5.3
       picocolors: 1.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
       rsc-html-stream: 0.0.8
-      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@rolldown/plugin-babel'
       - '@types/node'
@@ -7380,7 +7366,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)):
+  webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -7393,8 +7379,8 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
-      schema-utils: 4.8.7(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+      minimizer-webpack-plugin: 5.16.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
+      schema-utils: 4.8.7(webpack@5.114.4(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@22.20.8)))
       tapable: 2.3.6
       watchpack: 2.8.1
       webpack-sources: 3.8.1

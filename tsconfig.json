@@ -4,7 +4,7 @@
     { "path": "packages/core" },
     { "path": "packages/mdx" },
     { "path": "packages/ui" },
-    { "path": "packages/docpine" },
+    { "path": "packages/kit" },
     { "path": "packages/changelog-feed" },
     { "path": "packages/icons" },
     { "path": "packages/og-image" },

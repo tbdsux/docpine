@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
       - name: Check the tag
         run: |
-          version=$(node -p 'require("./packages/docpine/package.json").version')
+          version=$(node -p 'require("./packages/kit/package.json").version')
           [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::$GITHUB_REF_NAME doesn't match version $version"; exit 1; }
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -48,5 +48,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # The newest version's part of the changelog.
-          awk '/^## /{n++} n==1 && !/^## /' packages/docpine/CHANGELOG.md > notes.md
+          awk '/^## /{n++} n==1 && !/^## /' packages/kit/CHANGELOG.md > notes.md
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md

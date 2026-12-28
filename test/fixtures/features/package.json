@@ -9,8 +9,8 @@
   "dependencies": {
     "@docpine/changelog-feed": "workspace:*",
     "@docpine/icons": "workspace:*",
+    "@docpine/kit": "workspace:*",
     "@docpine/structured-data": "workspace:*",
-    "docpine": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   }

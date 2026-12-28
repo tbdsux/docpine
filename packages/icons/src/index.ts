@@ -1,6 +1,6 @@
 import path from "node:path"
 
-import type { Plugin } from "docpine"
+import type { Plugin } from "@docpine/kit"
 import sharp from "sharp"
 
 export type IconsOptions = {

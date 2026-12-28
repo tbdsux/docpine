@@ -1,4 +1,4 @@
-# docpine
+# @docpine/kit
 
 ## 0.1.0
 

@@ -39,7 +39,7 @@ It reads the files again as they change, so an agent sees edits it just made.
 To let your users' agents read the docs, deploy a small handler. It takes a `Request` and returns a `Response`, so it runs on Cloudflare Workers, Vercel, Netlify, Deno and Bun:
 
 ```ts title="worker.ts"
-import { createMcpHandler } from "docpine/mcp"
+import { createMcpHandler } from "@docpine/kit/mcp"
 
 const handler = createMcpHandler({ site: "https://docs.example.com", name: "example-docs" })
 

@@ -8,7 +8,7 @@ npm install @docpine/changelog-feed
 
 ```ts
 import { changelogFeed } from "@docpine/changelog-feed"
-import { defineConfig } from "docpine"
+import { defineConfig } from "@docpine/kit"
 
 export default defineConfig({
   title: "Acme",

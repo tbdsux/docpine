@@ -1,4 +1,4 @@
-import { defineConfig } from "docpine"
+import { defineConfig } from "@docpine/kit"
 
 export default defineConfig({
   title: "{{title}}",

@@ -1,4 +1,4 @@
-import type { SiteInfo } from "docpine"
+import type { SiteInfo } from "@docpine/kit"
 import { expect, it } from "vitest"
 
 import { robots, type RobotsOptions } from "../dist/index.js"

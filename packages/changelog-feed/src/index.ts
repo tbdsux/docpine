@@ -1,5 +1,5 @@
 import { parseMarkdown } from "@docpine/core"
-import type { Page, Plugin, SiteInfo } from "docpine"
+import type { Page, Plugin, SiteInfo } from "@docpine/kit"
 import { toHtml } from "hast-util-to-html"
 import type { RootContent } from "mdast"
 import { toHast } from "mdast-util-to-hast"

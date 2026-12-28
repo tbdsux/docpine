@@ -31,7 +31,7 @@ it("fills in the starter's name, title and version", async () => {
   const read = (name: string) => readFile(path.join(root, "My Docs!", name), "utf8")
   expect(JSON.parse(await read("package.json"))).toMatchObject({
     name: "my-docs",
-    dependencies: { docpine: expect.stringContaining(pkg.version) },
+    dependencies: { "@docpine/kit": expect.stringContaining(pkg.version) },
   })
   expect(await read("docpine.config.ts")).toContain('title: "My Docs"')
   expect(await read(".gitignore")).toContain("node_modules")

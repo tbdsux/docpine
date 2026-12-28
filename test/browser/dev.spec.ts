@@ -26,7 +26,7 @@ const test = base.extend<{ dev: Dev; site: string }>({
     let output = ""
     const child: ChildProcess = spawn(
       process.execPath,
-      [path.join(repo, "packages/docpine/bin/docpine.js"), "dev", "--port", String(4400 + info.parallelIndex)],
+      [path.join(repo, "packages/kit/bin/docpine.js"), "dev", "--port", String(4400 + info.parallelIndex)],
       {
         cwd: folder,
         env: { ...process.env, NODE_ENV: undefined },

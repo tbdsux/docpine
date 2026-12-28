@@ -1,4 +1,4 @@
-import type { Page, SiteInfo } from "docpine"
+import type { Page, SiteInfo } from "@docpine/kit"
 import { createElement } from "react"
 import sharp from "sharp"
 import { describe, expect, it } from "vitest"

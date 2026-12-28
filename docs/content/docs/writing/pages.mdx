@@ -46,7 +46,7 @@ Without a `title`, Docpine uses the first `#` heading, and then the file's name.
 The sidebar follows the folders. An index page comes first, then the other pages and folders by title. To change that, add a `_meta.ts` to a folder:
 
 ```ts title="docs/guides/_meta.ts"
-import { defineMeta } from "docpine"
+import { defineMeta } from "@docpine/kit"
 
 export default defineMeta({
   title: "Learn",
