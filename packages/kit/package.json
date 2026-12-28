@@ -1,6 +1,6 @@
 {
   "name": "@docpine/kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A docs framework for libraries and SDKs, readable without JavaScript.",
   "keywords": [
     "docs",

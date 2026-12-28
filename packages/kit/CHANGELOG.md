@@ -1,5 +1,14 @@
 # @docpine/kit
 
+## 0.1.2
+
+### Patch Changes
+
+- 3362a9d: Search puts a page first when you look for its title. Before, sections with longer names could come first, so "button" opened Button Group.
+- @docpine/core@0.1.2
+  - @docpine/mdx@0.1.2
+  - @docpine/ui@0.1.2
+
 ## 0.1.1
 
 ### Minor Changes
