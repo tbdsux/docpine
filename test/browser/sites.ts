@@ -24,7 +24,10 @@ export const test = base.extend<{ quiet: void }>({
       page.on("console", (message) => {
         // The browser logs a 404 page's own status, and the failure a test asked for.
         const expected =
-          /status of 404/.test(message.text()) || message.location().url.startsWith("https://api.acme.example.com")
+          /status of 404/.test(message.text()) ||
+          message.location().url.startsWith("https://api.acme.example.com") ||
+          // Firefox warns when the playground's editor redraws its cursor on scroll. CodeMirror does that, not our code.
+          (/scroll-linked positioning effect/.test(message.text()) && page.url().includes("/guides/previews"))
 
         if (["error", "warning"].includes(message.type()) && !expected) errors.push(message.text())
       })
