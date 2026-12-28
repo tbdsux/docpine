@@ -25,11 +25,10 @@ const load = (base: string) =>
       throw error
     }))
 
-export default function SearchDialog({ base, projects, project, onClose }: SearchProps & { onClose: () => void }) {
+export default function SearchDialog({ base, onClose }: SearchProps & { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState("")
-  const [scope, setScope] = useState("")
   const [active, setActive] = useState(0)
   const [search, setSearch] = useState<{ run: SearchFn } | "failed">()
   const deferred = useDeferredValue(query.trim())
@@ -43,9 +42,8 @@ export default function SearchDialog({ base, projects, project, onClose }: Searc
   }, [base])
 
   const hits = useMemo(
-    () =>
-      deferred && search && search !== "failed" ? search.run(deferred, { project: scope || undefined, limit: 30 }) : [],
-    [deferred, scope, search]
+    () => (deferred && search && search !== "failed" ? search.run(deferred, { limit: 30 }) : []),
+    [deferred, search]
   )
   const selected = Math.min(active, hits.length - 1)
 
@@ -85,7 +83,7 @@ export default function SearchDialog({ base, projects, project, onClose }: Searc
       onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
       className="mx-auto mt-[10svh] w-full max-w-xl rounded-xl border bg-popover p-0 text-popover-foreground shadow-xl backdrop:bg-black/30"
     >
-      <div className="flex items-center gap-2 border-b px-3">
+      <div className="flex border-b px-3">
         <input
           // In a "search" field, the first Escape would only clear the text.
           type="text"
@@ -106,23 +104,6 @@ export default function SearchDialog({ base, projects, project, onClose }: Searc
           onKeyDown={onKeyDown}
           className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
         />
-        {projects.length > 1 && (
-          <select
-            aria-label="Search in"
-            value={scope}
-            onChange={(event) => setScope(event.target.value)}
-            className="h-8 rounded-md border bg-background px-2 text-xs"
-          >
-            <option value="">All projects</option>
-            {[...projects]
-              .sort((a, b) => Number(b.name === project) - Number(a.name === project))
-              .map((item) => (
-                <option key={item.name} value={item.name}>
-                  {item.title}
-                </option>
-              ))}
-          </select>
-        )}
       </div>
       <p role="status" className={status ? "p-4 text-sm text-muted-foreground" : "sr-only"}>
         {status || (deferred && `${hits.length} results`)}

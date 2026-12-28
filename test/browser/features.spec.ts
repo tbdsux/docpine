@@ -4,18 +4,16 @@ import type { Page } from "@playwright/test"
 
 import { expect, test, url } from "./sites.ts"
 
-// The project picker has options too.
 const results = (page: Page) => page.getByRole("listbox", { name: "Results" }).getByRole("option")
 
-test("two projects share a site, and search covers one or both", async ({ page }) => {
+test("two projects share a site, and search covers both", async ({ page }) => {
   await page.goto(url("features"), { waitUntil: "networkidle" })
   const docs = page.getByRole("navigation", { name: "Docs" })
   await expect(docs.getByRole("link")).toHaveText(["Acme SDK", "Errors"])
   await page.keyboard.press("ControlOrMeta+k")
   await page.getByRole("combobox", { name: "Search docs" }).fill("walrus")
   await expect(results(page)).toHaveCount(2)
-  await page.getByRole("combobox", { name: "Search in" }).selectOption({ label: "CLI" })
-  await expect(results(page)).toHaveText([/Acme CLI/])
+  await expect(results(page).filter({ hasText: "Acme CLI" })).toHaveCount(1)
   await page.keyboard.press("Escape")
   await page.locator("summary", { hasText: "SDK" }).click()
   await page.getByRole("link", { name: "CLI", exact: true }).click()

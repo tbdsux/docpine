@@ -3,16 +3,12 @@
 import { lazy, Suspense, useEffect, useState } from "react"
 
 import { Icon } from "./icons.js"
-import type { SiteInfo } from "./site.js"
 
 // The search code and the index both wait until someone opens search.
 const SearchDialog = lazy(() => import("./search-dialog.js"))
 
 export type SearchProps = {
   base: string
-  projects: SiteInfo["projects"]
-  /** The project of the current page. */
-  project: string
 }
 
 export function Search(props: SearchProps) {

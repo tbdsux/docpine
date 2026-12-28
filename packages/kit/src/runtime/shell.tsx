@@ -44,7 +44,7 @@ export function Shell({ site, current, project, nav, children }: ShellProps) {
         tools={
           <>
             {site.ask && <AskAi endpoint={site.ask} base={site.base} />}
-            <Search base={site.base} projects={site.projects} project={project} />
+            <Search base={site.base} />
             <ThemeToggle />
           </>
         }
