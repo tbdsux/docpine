@@ -8,7 +8,7 @@ import { defineConfig } from "docpine"
 export default defineConfig({
   title: "Docpine",
   description:
-    "A docs framework for libraries and SDKs. You write MDX and React, and it builds a static site that stays readable without JavaScript.",
+    "A docs framework for libraries and SDKs. You write Markdown, MDX and React, and it builds a static site that stays readable without JavaScript.",
   // Each has its own sidebar.
   projects: [
     {

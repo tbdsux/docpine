@@ -1,12 +1,13 @@
 # ![Docpine: library docs that work with JavaScript off](.github/banner.svg)
 
-A docs framework for libraries and SDKs. You write MDX and React, and it builds a static site that stays readable
-without JavaScript.
+A docs framework for libraries and SDKs. You write Markdown, MDX and React, and it builds a static site that stays
+readable without JavaScript.
 
 - **Readable without JS.** All content and navigation work with scripts turned off.
 - **Small pages.** About 92 KB of compressed JavaScript on a page without live components. React and the router are 88 KB
   of that.
-- **React only.** Pages, components and overrides are all React. There's no second component syntax to learn.
+- **Markdown or MDX.** Write pages in `.md`, `.mdx` or both. There's nothing to set up.
+- **React only.** Components and overrides are all React. There's no second component syntax to learn.
 - **Made for library docs.** Live previews with prop controls, a playground, synced language tabs, types on hover, type
   tables and a generated API reference are built in.
 - **No app to maintain.** A content folder and one config file are enough.
@@ -28,7 +29,7 @@ Most people install only `docpine`. The rest are split out so each part can be t
 | ------------------------------------------------------ | ---------------------------------------------------------------- |
 | [`docpine`](packages/docpine)                          | Config, commands, page setup and everything that touches Waku    |
 | [`@docpine/core`](packages/core)                       | Content loading, frontmatter, navigation, link checks and search |
-| [`@docpine/mdx`](packages/mdx)                         | MDX, highlighting, snippets, previews, type tables, API pages    |
+| [`@docpine/mdx`](packages/mdx)                         | Markdown, MDX, code samples, previews, type tables, API pages    |
 | [`@docpine/ui`](packages/ui)                           | The layout and the components for pages                          |
 | [`@docpine/changelog-feed`](packages/changelog-feed)   | A plugin that adds an RSS feed of new versions                   |
 | [`@docpine/icons`](packages/icons)                     | A plugin that makes every icon a site needs from one picture     |

@@ -13,7 +13,22 @@ Every `.mdx` or `.md` file in the content folder is a page.
 | `docs/(basics)/install.mdx`  | `/install`        |
 | `docs/_note.mdx`             | none              |
 
-A folder in parentheses groups pages in the sidebar without changing their URLs. A file that starts with an underscore isn't a page, so you can import it into pages that share its text.
+A folder in parentheses groups pages in the sidebar without changing their URLs. A file that starts with an underscore isn't a page, so you can import it into `.mdx` pages that share its text.
+
+## Markdown or MDX
+
+A site can be all `.md`, all `.mdx`, or a mix of both. There's nothing to set up, because each file's extension says how it's read:
+
+|                                          | `.md`         | `.mdx`            |
+| ---------------------------------------- | ------------- | ----------------- |
+| Frontmatter, checked links and search    | Yes           | Yes               |
+| Code blocks, alerts, math and diagrams   | Yes           | Yes               |
+| Components, `import` and `{expressions}` | No            | Yes               |
+| `{` in text                              | Stays as text | Needs a backslash |
+| HTML, such as `<kbd>` or `<details>`     | Yes           | As JSX            |
+| Comments                                 | `<!-- -->`    | `{/* */}`         |
+
+Pages of both kinds can link to each other. To use a component in a `.md` page, rename the file to `.mdx`. Its address stays the same, and so do links to it.
 
 ## Frontmatter
 

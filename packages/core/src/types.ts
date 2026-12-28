@@ -35,7 +35,7 @@ export type Page = {
 export type SourcePage = Page & {
   /** Path inside the content folder, without its extension. Navigation follows it. */
   path: string
-  /** MDX with the frontmatter blanked out, so line numbers match the file. */
+  /** The file's text with the frontmatter blanked out, so line numbers match the file. */
   body: string
   format: "md" | "mdx"
   /** Every id a link can point at, of any heading level. */

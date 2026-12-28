@@ -33,7 +33,7 @@ export default defineConfig({
 
 These change how Markdown is read. [Docpine's own plugins](/docs/plugins) go in `plugins` instead.
 
-Pages use the standard MDX compiler, so existing plugins work, including those that add syntax. Yours run before Docpine's own:
+Markdown and MDX pages both use the standard MDX compiler, so existing plugins work, including those that add syntax. Yours run before Docpine's own:
 
 ```ts title="docpine.config.ts"
 import remarkEmoji from "remark-emoji"

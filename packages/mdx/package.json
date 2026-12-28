@@ -1,7 +1,7 @@
 {
   "name": "@docpine/mdx",
   "version": "0.1.0",
-  "description": "MDX compilation, highlighting, code tabs and type tables for Docpine.",
+  "description": "Markdown and MDX compilation, highlighting, code tabs and type tables for Docpine.",
   "homepage": "https://docpine.tbdh.dev",
   "bugs": "https://github.com/tbdsux/docpine/issues",
   "repository": {

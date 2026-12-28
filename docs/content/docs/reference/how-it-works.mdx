@@ -6,8 +6,8 @@ description: What happens in a build, and what reaches the browser.
 Docpine runs on [Waku](https://waku.gg), a small React framework built on Vite. You never touch Waku yourself, and only one folder of Docpine's code does.
 
 1. Docpine reads the content folder and makes a record of each page: its title, headings and links. [Plugins](/docs/plugins/api#when-it-runs) can change those records, and the sidebar is made from them.
-2. It compiles the MDX. Highlighting, snippets, type tables, previews, math and diagrams are filled in here.
-3. Waku renders every page to HTML. Layouts and MDX are server components, so they arrive finished.
+2. It compiles the Markdown and MDX. Highlighting, snippets, type tables, previews, math and diagrams are filled in here.
+3. Waku renders every page to HTML. Layouts and pages are server components, so they arrive finished.
 4. In the browser, components marked `"use client"` start up, and later page changes load without a full reload.
 
 ## What reaches the browser
