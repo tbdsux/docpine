@@ -61,6 +61,13 @@ it("splits a page into sections whose ids match the page's headings", () => {
   ])
 })
 
+it("finds what raw HTML shows, and not its tags", () => {
+  const text =
+    "H<sub>2</sub>O in<br>water, not `<sup>`\n\n<style>\np { color: red }\n</style>\n\n<details>\n<summary>More</summary>\n\nInside\n\n</details>\n"
+  const { page } = createPage({ path: "a", text, format: "md", file: "a.md" })
+  expect(toSearchDocs(page, parseMarkdown(page.body, "md"))[0]!.text).toBe("H2O in water, not <sup> More Inside")
+})
+
 it("gives every section an id of its own, whatever its heading says", () => {
   const text = "## Config\n\n## Setup [#config]\n\n## Again [#config]\n\n## 🎉\n\nParty\n\n##\n\nEmpty\n"
   const { page } = createPage({ path: "a", text, format: "mdx", file: "a.mdx" })

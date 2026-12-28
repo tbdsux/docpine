@@ -389,6 +389,18 @@ describe("links", () => {
       [11, 'broken link "/nowhere": no page or file at /nowhere'],
     ])
   })
+  it("reads the raw HTML of plain Markdown, and nothing in its comments and code", async () => {
+    await write({
+      "docs/a.md":
+        '## The <kbd>X</kbd> key\n\n<a name="old"></a> [a](#old) [b](#the-x-key) <a href="./b.mdx#part">c</a> `<a href="/code">`\n\n<!-- <a href="/comment"> -->\n\n<p title="href=/title">\n  <img alt="" src=\'/gone.png\'>\n</p>\n',
+      "docs/b.mdx": '## Part\n\n[a](./a.md#old) <a href="./a.md">b</a>\n',
+    })
+    const { pages } = await load()
+    expect(pages[0]!.headings).toEqual([{ id: "the-x-key", text: "The X key", level: 2 }])
+    expect(checkLinks({ pages }).map(({ file, line, message }) => [file, line, message])).toEqual([
+      ["docs/a.md", 8, 'broken link "/gone.png": no page or file at /gone.png'],
+    ])
+  })
 })
 
 describe("git dates", () => {

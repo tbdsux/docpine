@@ -36,6 +36,9 @@ function plain(nodes: RootContent[], inline = false): RootContent[] {
       return match && !match[2]!.includes("${") ? [{ type: "text", value: match[2]! }] : []
     }
 
+    // Raw HTML stays, unless it was only a comment.
+    if (node.type === "html" && !node.value.trim()) return []
+
     if (isJsx(node)) return element(node, inline)
 
     if ("children" in node) {

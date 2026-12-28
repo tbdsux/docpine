@@ -1,6 +1,6 @@
 import path from "node:path"
 
-import { parseMarkdown, type Problem, type ResolvedLink, type SourcePage } from "@docpine/core"
+import { mapHtml, parseMarkdown, type Problem, type ResolvedLink, type SourcePage } from "@docpine/core"
 import type { Code, Image, Root, RootContent, TableCell } from "mdast"
 import type { PeleError } from "pele"
 import { SKIP, visit } from "unist-util-visit"
@@ -581,6 +581,12 @@ export async function expand(
   visit(tree, (node) => {
     if (node.type === "link" || node.type === "image" || node.type === "definition")
       node.url = options.link(page, node.url).url
+
+    if (node.type === "html") {
+      node.value = mapHtml(node.value, (name, value) =>
+        name === "href" || name === "src" ? options.link(page, value).url : undefined
+      )
+    }
 
     if (isJsx(node))
       for (const item of node.attributes)

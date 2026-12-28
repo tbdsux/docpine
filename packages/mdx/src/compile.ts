@@ -3,12 +3,13 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { setHeadingIds, syntaxProblem, type Problem, type SourcePage } from "@docpine/core"
-import { compile as compileMdx } from "@mdx-js/mdx"
+import { compile as compileMdx, nodeTypes } from "@mdx-js/mdx"
 import type { Element, Root as HastRoot } from "hast"
 import type { Root, RootContent } from "mdast"
+import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
-import type { PluggableList } from "unified"
+import type { Pluggable, PluggableList } from "unified"
 import ts from "typescript"
 import { SKIP, visit } from "unist-util-visit"
 
@@ -102,7 +103,12 @@ export function createCompiler(options: CompilerOptions) {
               remarkRehypeOptions: {
                 passThrough: ["element" as "html", "mdxJsxFlowElement", "mdxJsxTextElement", "mdxjsEsm"],
               },
-              rehypePlugins: [...(options.rehypePlugins ?? []), () => finishHtml],
+              rehypePlugins: [
+                // Without this, the compiler leaves out the raw HTML of plain Markdown.
+                ...(page.format === "md" ? [[rehypeRaw, { passThrough: [...nodeTypes] }] as Pluggable] : []),
+                ...(options.rehypePlugins ?? []),
+                () => finishHtml,
+              ],
             }
           )
 

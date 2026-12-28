@@ -65,6 +65,21 @@ describe("pages", () => {
     const { compile } = await project()
     expect(await compile("Use {this} and `that`.\n\n```js\na\n```\n", "md")).toContain("Use {this} and ")
   })
+  it("keeps the raw HTML of plain Markdown, around what Docpine adds, and drops comments", async () => {
+    const { compile, compiler, page } = await project()
+    const text =
+      '<!-- secret -->\n\n<details open>\n<summary>More</summary>\n\n> [!NOTE]\n> <a href="/x?a=1&amp;b=2">x</a><br>y<!-- secret -->\n\n```js\na\n```\n\n</details>\n'
+    const code = await compile(text, "md")
+    expect(code).toMatch(/_components\.details, \{\s+open: true,\s+children: \[[\s\S]*_components\.summary/)
+    expect(code).toContain('href: "/base/x?a=1&b=2"')
+
+    for (const name of ["Callout", "CodeBlock"]) expect(code, name).toContain(`from "ui/${name}"`)
+
+    expect(code).not.toContain("secret")
+    expect(writeMarkdown((await compiler.markdown(page(text, "md"))).value)).toBe(
+      '<details open>\n<summary>More</summary>\n\n> **Note**\n>\n> <a href="/base/x?a=1&amp;b=2">x</a><br>y\n\n```js\na\n```\n\n</details>\n'
+    )
+  })
   it("runs the author's own remark and rehype plugins", async () => {
     const { compile } = await project(
       {},

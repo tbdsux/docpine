@@ -1,5 +1,6 @@
 import type { Root } from "mdast"
 import { toString } from "mdast-util-to-string"
+import { visit } from "unist-util-visit"
 
 import { setHeadingIds } from "./markdown.js"
 import type { Page, SearchDoc } from "./types.js"
@@ -7,6 +8,14 @@ import type { Page, SearchDoc } from "./types.js"
 /** Splits a page into one search doc per section. `tree` is the page as plain Markdown. */
 export function toSearchDocs(page: Page, tree: Root): SearchDoc[] {
   setHeadingIds(tree)
+  // Readers search for what raw HTML shows, not for its tags.
+  visit(tree, "html", (node) => {
+    node.value = node.value.replace(
+      /<(script|style)\b[\s\S]*?<\/\1\s*>|<\/?[a-z](?:"[^"]*"|'[^']*'|[^"'>])*>/gi,
+      // A tag inside a sentence, such as the `<sub>` in H<sub>2</sub>O, doesn't split a word.
+      (tag) => (tag === node.value && !/^<br\b/i.test(tag) ? "" : " ")
+    )
+  })
   const doc = (heading: string, id: string): SearchDoc => ({
     id: page.url + (id && `#${id}`),
     project: page.project,

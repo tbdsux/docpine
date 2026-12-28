@@ -32,6 +32,7 @@
     "estree-util-value-to-estree": "^3.5.0",
     "katex": "^0.19.2",
     "pele": "^1.13.0",
+    "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.35.6",
