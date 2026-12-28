@@ -206,6 +206,42 @@ describe.concurrent("docpine", { timeout: 60_000 }, () => {
     }
   })
 
+  it.for([
+    ["Markdown", "md", "md"],
+    ["MDX", "mdx", "mdx"],
+    ["both", "md", "mdx"],
+  ])("builds a site that is written in %s", async ([name, first, second], { expect }) => {
+    const root = await copy(`pages-${name}`)
+    await rm(path.join(root, "docs"), { recursive: true })
+    await mkdir(path.join(root, "docs/guides"), { recursive: true })
+    await writeFile(
+      path.join(root, `docs/index.${first}`),
+      `# Start\n\nPress <kbd>X</kbd>.\n\n<a href="./guides/install.${second}#options">Install</a>\n`
+    )
+    await writeFile(
+      path.join(root, `docs/guides/install.${second}`),
+      `## Options\n\n[Back](../index.${first})\n\n<details>\n<summary>More</summary>\n\nSome **more**.\n\n</details>\n`
+    )
+    // The fixture's config leads to pages that aren't in this copy.
+    await writeFile(
+      path.join(root, "docpine.config.ts"),
+      'import { defineConfig } from "docpine"\n\nexport default defineConfig({ title: "Pages", site: "https://a.dev/docs" })\n'
+    )
+    const { code, output } = await docpine(root, "build")
+    expect(output).toContain("Built 2 pages")
+    expect(code).toBe(0)
+    const read = (file: string) => readFile(path.join(root, "dist", file), "utf8")
+    const start = await read("index.html")
+    expect(start).toContain("<kbd>X</kbd>")
+    expect(start).toContain('<a href="/docs/guides/install#options">Install</a>')
+    const install = await read("guides/install/index.html")
+    expect(install).toMatch(
+      /<details>\s*<summary>More<\/summary>\s*<p>Some <strong>more<\/strong>\.<\/p>\s*<\/details>/
+    )
+    expect(install).toContain('<a href="/docs/">Back</a>')
+    expect(await read("search.json")).toContain("Press X.")
+  })
+
   it("builds a 100-page site with the right navigation, in reasonable time", async () => {
     const root = await copy("large")
     await rm(path.join(root, "docs"), { recursive: true })

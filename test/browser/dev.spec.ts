@@ -91,7 +91,7 @@ test("adding, renaming and deleting pages updates the sidebar", async ({ page, d
   await docs.getByRole("link", { name: "Added page" }).click()
   await expect(page.getByText("Hello.")).toBeVisible()
   await docs.getByRole("link", { name: "Install" }).click()
-  await dev.write("docs/guides/renamed.mdx", "---\ntitle: Renamed page\n---\n")
+  await dev.write("docs/guides/renamed.md", "---\ntitle: Renamed page\n---\n")
   await dev.remove("docs/guides/added.mdx")
   await expect(docs.getByRole("link", { name: "Renamed page" })).toBeVisible()
   await expect(docs.getByRole("link", { name: "Added page" })).toHaveCount(0)
