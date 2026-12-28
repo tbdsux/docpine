@@ -30,6 +30,20 @@ describe("search", () => {
     expect(search("uploadop")[0]!.id).toBe("/upload#retry")
     expect(search("retires")[0]!.id).toBe("/upload#retry")
   })
+  it("finds a page by its title before longer names that start with it", () => {
+    const parts = ["ButtonGroup", "ButtonGroupText", "ButtonGroupSeparator"]
+    const search = createSearch([
+      ...parts.map((name) => doc(`/button-group#${name}`, "Button Group", name, "Groups buttons.")),
+      doc("/button-group", "Button Group", "", "Puts buttons side by side."),
+      ...["Usage", "Examples", "Accessibility"].map((name) => doc(`/button#${name}`, "Button", name, "Press it.")),
+      doc("/button", "Button", "", "Starts an action."),
+    ])
+    expect(search("button")[0]!.id).toBe("/button")
+    expect(search("butto")[0]!.id).toBe("/button")
+    expect(search("buton")[0]!.id).toBe("/button")
+    expect(search("button group")[0]!.id).toBe("/button-group")
+    expect(search("buttongroupt")[0]!.id).toBe("/button-group#ButtonGroupText")
+  })
   it("covers one project or all of them", () => {
     expect(search("upload").some((hit) => hit.project === "cli")).toBe(true)
     expect(search("upload", { project: "cli" }).map((hit) => hit.id)).toEqual(["/cli"])

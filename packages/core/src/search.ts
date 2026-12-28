@@ -23,11 +23,13 @@ export function createSearch(docs: SearchDoc[]) {
         })
         .filter(Boolean),
     searchOptions: {
-      boost: { page: 5, heading: 3 },
+      // Sections have no `page`, so any title counts as a long one and scores low. The boost makes up for that.
+      boost: { page: 20, heading: 3 },
       prefix: true,
       fuzzy: (term) => (term.length > 4 ? 0.25 : false),
-      // A typo is a guess, so the start of a real word counts for more.
-      weights: { prefix: 0.6, fuzzy: 0.1 },
+      // A whole word beats the start of a longer one. A typo is only a guess, so even in a
+      // title (20 × 0.005) it has to stay below a real match in the text.
+      weights: { prefix: 0.2, fuzzy: 0.005 },
       combineWith: "AND",
     },
   })
