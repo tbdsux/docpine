@@ -50,8 +50,8 @@ export async function project(files: Record<string, string> = {}, options: Parti
     compiler,
     page,
     compile: async (text: string, format?: "md" | "mdx") => (await compiler.compile(page(text, format))).value,
-    problems: (text: string) =>
-      compiler.compile(page(text)).then(
+    problems: (text: string, format?: "md" | "mdx") =>
+      compiler.compile(page(text, format)).then(
         () => [],
         (error: { problems?: { line?: number; message: string }[] }) => {
           if (!error.problems) throw error

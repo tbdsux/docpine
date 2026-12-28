@@ -586,6 +586,10 @@ export async function expand(
       node.value = mapHtml(node.value, (name, value) =>
         name === "href" || name === "src" ? options.link(page, value).url : undefined
       )
+
+      for (const [, name] of node.value.matchAll(/<([A-Z]\w*)/g))
+        if (Object.hasOwn(elements, name!) || options.components().has(name!))
+          report(node, `<${name}> is a component, and only .mdx files can hold those. Rename this file to use it`)
     }
 
     if (isJsx(node))

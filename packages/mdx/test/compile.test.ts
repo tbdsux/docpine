@@ -80,6 +80,14 @@ describe("pages", () => {
       '<details open>\n<summary>More</summary>\n\n> **Note**\n>\n> <a href="/base/x?a=1&amp;b=2">x</a><br>y\n\n```js\na\n```\n\n</details>\n'
     )
   })
+  it("says that a component needs an .mdx file, where plain Markdown would drop it", async () => {
+    const { problems } = await project()
+    expect(await problems('Text\n\n<Callout>Hi</Callout>\n\n<Preview name="a" />\n', "md")).toEqual([
+      [3, "<Callout> is a component, and only .mdx files can hold those. Rename this file to use it"],
+      [5, "<Preview> is a component, and only .mdx files can hold those. Rename this file to use it"],
+    ])
+    expect(await problems("`<Callout>` and Promise<Other> <!-- <Callout> -->\n", "md")).toEqual([])
+  })
   it("runs the author's own remark and rehype plugins", async () => {
     const { compile } = await project(
       {},
