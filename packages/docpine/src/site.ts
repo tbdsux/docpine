@@ -230,7 +230,7 @@ export async function loadSite(
     if (target) redirects["/"] = target
     // A folder that isn't there is reported already.
     else if (existsSync(path.resolve(root, content)))
-      problems.push({ file: content, message: "there is no page for the site to open on. Add index.mdx" })
+      problems.push({ file: content, message: "there is no page for the site to open on. Add index.md or index.mdx" })
   }
 
   for (const [from, to] of Object.entries(redirects)) {

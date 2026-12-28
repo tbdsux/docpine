@@ -302,7 +302,7 @@ describe("the blog and the sidebar", () => {
     const problems = async (config: Partial<Config>, files = {}) =>
       (await load({ "none/a.mdx": only, ...files }, config)).problems.map(({ file, message }) => `${file} - ${message}`)
     expect(await problems({ content: "./none" })).toEqual([
-      "./none - there is no page for the site to open on. Add index.mdx",
+      "./none - there is no page for the site to open on. Add index.md or index.mdx",
     ])
     expect(await problems({ content: "./gone" })).toEqual(["./gone - the content folder doesn't exist"])
   })
