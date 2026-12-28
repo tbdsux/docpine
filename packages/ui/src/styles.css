@@ -132,6 +132,11 @@
   .icon-button {
     @apply inline-flex size-8 cursor-pointer items-center justify-center rounded-lg hover:bg-foreground/10;
   }
+  /* The browser's own arrow ignores padding and touches the border. This gray shows in light and dark. */
+  .select {
+    @apply appearance-none bg-size-[0.875rem] bg-position-[right_0.5rem_center] bg-no-repeat pr-7!;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
 
   /* One sidebar for both layouts: a popover on small screens, always there on large ones. */
   .docs-menu {

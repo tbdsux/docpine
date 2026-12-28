@@ -63,7 +63,7 @@ function Controls({
             {control.type === "choice" ? (
               <select
                 id={`${id}-${key}`}
-                className={field}
+                className={`select ${field}`}
                 value={control.options.indexOf(value)}
                 onChange={(event) => onChange(key, control.options[Number(event.target.value)]!)}
               >
