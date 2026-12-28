@@ -1,6 +1,6 @@
 {
   "name": "@docpine/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The docs layout and MDX components for Docpine.",
   "homepage": "https://docpine.tbdh.dev",
   "bugs": "https://github.com/tbdsux/docpine/issues",

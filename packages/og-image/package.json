@@ -1,6 +1,6 @@
 {
   "name": "@docpine/og-image",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Docpine plugin that draws a link preview image for every page.",
   "homepage": "https://docpine.tbdh.dev",
   "bugs": "https://github.com/tbdsux/docpine/issues",

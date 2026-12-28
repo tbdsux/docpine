@@ -1,5 +1,11 @@
 # @docpine/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- @docpine/core@0.1.1
+
 ## 0.1.0
 
 ### Patch Changes

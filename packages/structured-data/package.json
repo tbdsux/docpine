@@ -1,6 +1,6 @@
 {
   "name": "@docpine/structured-data",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Docpine plugin that describes each page to search engines.",
   "homepage": "https://docpine.tbdh.dev",
   "bugs": "https://github.com/tbdsux/docpine/issues",

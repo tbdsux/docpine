@@ -1,6 +1,6 @@
 # @docpine/kit
 
-## 0.1.0
+## 0.1.1
 
 ### Minor Changes
 
@@ -8,6 +8,6 @@
 
 ### Patch Changes
 
-- @docpine/core@0.1.0
-  - @docpine/mdx@0.1.0
-  - @docpine/ui@0.1.0
+- @docpine/core@0.1.1
+  - @docpine/mdx@0.1.1
+  - @docpine/ui@0.1.1

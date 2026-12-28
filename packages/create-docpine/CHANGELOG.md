@@ -1,5 +1,11 @@
 # create-docpine
 
+## 0.1.1
+
+### Patch Changes
+
+- New projects install `@docpine/kit`, the main package. Projects made with 0.1.0 can't be installed, because they ask for a package that was never published.
+
 ## 0.1.0
 
 ### Minor Changes
