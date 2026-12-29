@@ -1,11 +1,10 @@
 "use client"
 
-import { lazy, Suspense, useState } from "react"
+import { useState } from "react"
 
+// Not lazy: React shows a lazy component 300 ms late, however fast it loads.
+import AskDialog from "./ask-dialog.js"
 import { Icon } from "./icons.js"
-
-// Loaded when a reader opens it, like search.
-const AskDialog = lazy(() => import("./ask-dialog.js"))
 
 export function AskAi({ endpoint, base }: { endpoint: string; base: string }) {
   const [open, setOpen] = useState(false)
@@ -16,11 +15,7 @@ export function AskAi({ endpoint, base }: { endpoint: string; base: string }) {
         <Icon name="sparkles" className="size-3.5" />
         <span className="max-md:sr-only">Ask AI</span>
       </button>
-      {open && (
-        <Suspense>
-          <AskDialog endpoint={endpoint} base={base} onClose={() => setOpen(false)} />
-        </Suspense>
-      )}
+      {open && <AskDialog endpoint={endpoint} base={base} onClose={() => setOpen(false)} />}
     </>
   )
 }

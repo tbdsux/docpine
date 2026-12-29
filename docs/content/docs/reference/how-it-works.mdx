@@ -12,15 +12,14 @@ Docpine runs on [Waku](https://waku.gg), a small React framework built on Vite. 
 
 ## What reaches the browser
 
-A page without live components loads about 92 KB of compressed JavaScript. React and the router are 88 KB of that, and browsers keep them after the first page. The rest loads when it's needed:
+A page without live components loads about 93 KB of compressed JavaScript. React and the router are 88 KB of that, and browsers keep them after the first page. The rest loads when it's needed:
 
 | Part                        | Loads                      |
 | --------------------------- | -------------------------- |
-| Search and its index        | When a reader opens search |
+| The search index and engine | When a reader opens search |
 | The playground's editor     | When a reader opens one    |
-| Ask AI                      | When a reader opens it     |
 | A preview's component       | On pages that show it      |
-| Feedback and analytics      | Only if you set them up    |
+| Ask AI, feedback, analytics | Only if you set them up    |
 
 ## With JavaScript off
 

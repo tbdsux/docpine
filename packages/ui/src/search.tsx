@@ -1,11 +1,10 @@
 "use client"
 
-import { lazy, Suspense, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Icon } from "./icons.js"
-
-// The search code and the index both wait until someone opens search.
-const SearchDialog = lazy(() => import("./search-dialog.js"))
+// Not lazy: React shows a lazy component 300 ms late, however fast it loads.
+import SearchDialog from "./search-dialog.js"
 
 export type SearchProps = {
   base: string
@@ -39,11 +38,7 @@ export function Search(props: SearchProps) {
           ⌘K
         </kbd>
       </button>
-      {open && (
-        <Suspense>
-          <SearchDialog {...props} onClose={() => setOpen(false)} />
-        </Suspense>
-      )}
+      {open && <SearchDialog {...props} onClose={() => setOpen(false)} />}
     </>
   )
 }

@@ -63,13 +63,13 @@ We put one page of text, a table and two code samples in a default site of each 
 | ---------- | ---------- | ----------------------------- | ----------------------- |
 | Starlight  | 32 KB      | Opens                         | First panel only        |
 | VitePress  | 63 KB      | Doesn't open                  | First panel only        |
-| Docpine    | 92 KB      | Opens                         | Every panel             |
+| Docpine    | 93 KB      | Opens                         | Every panel             |
 | Docusaurus | 165 KB     | Doesn't open                  | First panel only        |
 | Nextra     | 246 KB     | Doesn't open                  | First panel only        |
 | Fumadocs   | 314 KB     | Doesn't open                  | First panel only        |
 
 All six put the page's text in the HTML, so it can be read with JavaScript off.
 
-The sizes are what the browser downloads when the page opens, compressed with gzip, including anything it fetches early for other pages. Most of Docpine's 92 KB is React and the router. Starlight and VitePress are smaller because their pages don't need React.
+The sizes are what the browser downloads when the page opens, compressed with gzip, including anything it fetches early for other pages. Most of Docpine's 93 KB is React and the router. Starlight and VitePress are smaller because their pages don't need React.
 
 Your own site will differ. Components, analytics and search services add to every framework, and some settings take away: VitePress, for example, has a mode that sends no JavaScript at all. Fumadocs was measured with its Next.js starter, and its other starters may be smaller.

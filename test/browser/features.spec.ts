@@ -184,12 +184,13 @@ test("Ask AI streams an answer and links to its pages", async ({ page }) => {
       body: lines.map((line) => JSON.stringify(line)).join("\n"),
     })
   })
+  await page.goto(url("features"), { waitUntil: "networkidle" })
   const loaded: string[] = []
   page.on("request", (request) => loaded.push(request.url()))
-  await page.goto(url("features"), { waitUntil: "networkidle" })
-  expect(loaded.filter((request) => request.includes("ask-dialog"))).toEqual([])
   await page.getByRole("button", { name: "Ask AI" }).click()
   const dialog = page.getByRole("dialog", { name: "Ask AI" })
+  // The dialog comes with its button, so nothing has to load before it opens.
+  expect(loaded).toEqual([])
   await dialog.getByLabel("Your question").fill("How do I deploy?")
   await dialog.getByRole("button", { name: "Ask", exact: true }).click()
   await expect(dialog.locator("code")).toHaveText("acme deploy")

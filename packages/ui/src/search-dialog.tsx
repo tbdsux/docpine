@@ -1,7 +1,7 @@
 "use client"
 
 import type { SearchDoc } from "@docpine/core"
-import { createSearch } from "@docpine/core/search"
+import type { createSearch } from "@docpine/core/search"
 import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
 import type { SearchProps } from "./search.js"
@@ -9,16 +9,19 @@ import { track } from "./site.js"
 
 type SearchFn = ReturnType<typeof createSearch>
 
+// The search code and the index wait until someone opens search, then load together.
 // Shared by every open. A failed request is forgotten, so the next open tries again.
 let request: Promise<SearchFn> | undefined
 const load = (base: string) =>
-  (request ??= fetch(`${base}/search.json`)
-    .then((response) => {
+  (request ??= Promise.all([
+    import("@docpine/core/search"),
+    fetch(`${base}/search.json`).then((response) => {
       if (!response.ok) throw new Error(String(response.status))
 
       return response.json() as Promise<SearchDoc[]>
-    })
-    .then(createSearch)
+    }),
+  ])
+    .then(([{ createSearch }, docs]) => createSearch(docs))
     .catch((error: unknown) => {
       request = undefined
 

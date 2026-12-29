@@ -215,7 +215,7 @@ test("search loads when it opens, and works by keyboard", async ({ page }) => {
   const requests: string[] = []
   page.on("request", (request) => requests.push(request.url()))
   await page.goto(url("nested"), { waitUntil: "networkidle" })
-  expect(requests.filter((request) => /search\.json|search-dialog/.test(request))).toEqual([])
+  expect(requests.filter((request) => /search\.json|\/search-/.test(request))).toEqual([])
   await ready(page)
   await page.keyboard.press("ControlOrMeta+k")
   const input = page.getByRole("combobox", { name: "Search docs" })
@@ -240,6 +240,24 @@ test("search loads when it opens, and works by keyboard", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeVisible()
   await page.keyboard.press("Escape")
   await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("search opens before its code and index have loaded", async ({ page }) => {
+  let release = () => {}
+
+  const released = new Promise<void>((resolve) => (release = resolve))
+  await page.route(/search\.json|\/search-/, async (route) => {
+    await released
+    await route.continue()
+  })
+  await page.goto(url("nested"))
+  await ready(page)
+  await page.getByRole("button", { name: "Search docs" }).click()
+  await expect(page.getByRole("combobox", { name: "Search docs" })).toBeFocused()
+  await page.keyboard.type("snippets reg")
+  await expect(page.getByText("Loading…")).toBeVisible()
+  release()
+  await expect(page.getByRole("option")).toContainText(["Regions"])
 })
 
 test("the theme toggle is remembered and doesn't flash", async ({ page }) => {

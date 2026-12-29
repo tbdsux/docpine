@@ -4,7 +4,7 @@ A docs framework for libraries and SDKs. You write Markdown, MDX and React, and 
 readable without JavaScript.
 
 - **Readable without JS.** All content and navigation work with scripts turned off.
-- **Small pages.** About 92 KB of compressed JavaScript on a page without live components. React and the router are 88 KB
+- **Small pages.** About 93 KB of compressed JavaScript on a page without live components. React and the router are 88 KB
   of that.
 - **Markdown or MDX.** Write pages in `.md`, `.mdx` or both. There's nothing to set up.
 - **React only.** Components and overrides are all React. There's no second component syntax to learn.
