@@ -189,6 +189,7 @@ test("Ask AI streams an answer and links to its pages", async ({ page }) => {
   page.on("request", (request) => loaded.push(request.url()))
   await page.getByRole("button", { name: "Ask AI" }).click()
   const dialog = page.getByRole("dialog", { name: "Ask AI" })
+  await expect(dialog.getByLabel("Your question")).toBeFocused()
   // The dialog comes with its button, so nothing has to load before it opens.
   expect(loaded).toEqual([])
   await dialog.getByLabel("Your question").fill("How do I deploy?")

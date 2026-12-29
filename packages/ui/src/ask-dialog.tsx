@@ -19,12 +19,15 @@ export default function AskDialog({
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const input = useRef<HTMLInputElement>(null)
   const request = useRef<AbortController>(null)
   const [messages, setMessages] = useState<Message[]>([])
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     dialog.current?.showModal()
+    // showModal focuses the first button, which is Close, so autoFocus on the input does nothing.
+    input.current?.focus()
 
     return () => request.current?.abort()
   }, [])
@@ -129,8 +132,8 @@ export default function AskDialog({
       </div>
       <form onSubmit={ask} className="flex gap-2 border-t p-3">
         <input
+          ref={input}
           name="question"
-          autoFocus
           autoComplete="off"
           maxLength={1000}
           aria-label="Your question"
